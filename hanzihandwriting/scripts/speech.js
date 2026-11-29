@@ -3,7 +3,8 @@
 window.speakZh = (function () {
   // 按顺序尝试：请求失败 / 超时 / 解码失败则切下一个
   const SOURCES = [
-    (t) => `https://dict.youdao.com/dictvoice?le=zh&audio=${encodeURIComponent(t)}`, // 有道词典中文语音
+    (t) => `https://dict.youdao.com/dictvoice?le=zh&audio=${encodeURIComponent(t)}`, // 有道词典中文语音（公开可用）
+    (t) => `http://127.0.0.1:6260/api/tts?text=${encodeURIComponent(t)}&engine=piper&voice=zh_CN-huayan-medium&lang=zh`, // 本机 piper 中文音色
     (t) => `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=zh-CN&q=${encodeURIComponent(t)}`,
   ];
   let cur = null;
