@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>描红小书法家 Handwriting Practice · 汉字书写练习</title>
-<meta name="description" content="描红小书法家：在田字格里一笔一画跟着写汉字，写错当场提示，写完播放笔顺并评星。内置小一到小六常用字，也能输入自己的字。">
+<meta name="description" content="描红小书法家：在田字格里一笔一画跟着写汉字，写错当场提示，写完播放笔顺并评星。内置分级（由易到难）与主题字库（数字、动物、学习…），可标记每个字已掌握/没掌握，按状态显示不同颜色。">
 <meta name="theme-color" content="#2b2420">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -23,6 +23,7 @@
     <h3>② 选一个字</h3>
     <div class="chars" id="chars"></div>
     <div class="total" id="total"></div>
+    <div class="legend"><span class="lg lg-done">✔ 已掌握</span><span class="lg lg-lag">✘ 没掌握</span><span class="lg">未标注</span></div>
   </aside>
   <main class="stage">
     <div class="meta"><span class="py" id="py"></span><span class="info" id="info"></span>
@@ -39,6 +40,11 @@
       <button class="btn gold" id="againBtn">↺ 再写一次</button>
       <button class="btn red" id="nextBtn">下一个字 →</button>
       <button class="btn" id="soundBtn">🔊 读音</button>
+    </div>
+    <div class="master" id="master"><span class="m-label">掌握标记：</span>
+      <button data-v="done">✔ 已掌握</button>
+      <button data-v="lag">✘ 没掌握</button>
+      <button data-v="none">清除</button>
     </div>
   </main>
 </div>

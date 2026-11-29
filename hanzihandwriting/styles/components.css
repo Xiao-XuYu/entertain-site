@@ -9,6 +9,11 @@
 
 .chars { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; }
 .chars button { position: relative; aspect-ratio: 1; border: 2px solid #d8c39a; background: #fff; border-radius: 10px; font-family: 'Ma Shan Zheng', 'KaiTi', serif; font-size: 1.6rem; }
+.chars button.done { background: #e7f3e0; border-color: #8fbd7f; color: var(--jade); }
+.chars button.lag { background: #fdeee8; border-color: #e0a68f; color: var(--red); }
+.chars button b.tag { position: absolute; top: 2px; right: 2px; width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center; font: 700 .6rem/1 'Noto Sans SC', sans-serif; color: #fff; }
+.chars button.done b.tag { background: var(--jade); }
+.chars button.lag b.tag { background: var(--red); }
 .chars button.on { border-color: var(--ink); background: #fff1c2; box-shadow: 0 3px 0 var(--ink); }
 .chars button i { position: absolute; right: 2px; bottom: 0; font-style: normal; font-size: .55rem; color: var(--gold); letter-spacing: -1px; }
 
@@ -56,3 +61,14 @@
 /* ---- 撒花 ---- */
 .petal { position: fixed; z-index: 30; width: 12px; height: 9px; border-radius: 60% 0 60% 0; pointer-events: none; animation: fall linear forwards; }
 @keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(720deg); } }
+
+/* ---- 掌握标记 ---- */
+.legend { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: .5rem; }
+.legend .lg { font: 800 .72rem 'Noto Sans SC', sans-serif; color: var(--ink); background: #fff; border: 2px solid #d8c39a; border-radius: 999px; padding: .15rem .5rem; }
+.legend .lg-done { background: #e7f3e0; border-color: #8fbd7f; color: var(--jade); }
+.legend .lg-lag { background: #fdeee8; border-color: #e0a68f; color: var(--red); }
+
+.master { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; justify-content: center; }
+.master .m-label { font-weight: 800; color: #6b5d50; }
+.master button { border: 2px solid var(--ink); background: #fff; border-radius: 999px; padding: .25rem .7rem; font-weight: 800; font-size: .82rem; }
+.master button.on { background: #f2c46b; }

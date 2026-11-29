@@ -24,6 +24,8 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  // 在线 TTS 音频直接走网络：media 请求带 Range，SW 缓存/重组会破坏解码，跳过拦截
+  if (e.request.destination === "audio") return;
   const url = new URL(e.request.url);
   // 仅拦截同源请求，CDN(googlefonts/jsdelivr) 走网络策略并缓存成功后副本
   if (url.origin !== self.location.origin) {

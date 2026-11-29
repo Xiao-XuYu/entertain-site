@@ -6,7 +6,8 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   };
   const best = store.get('vca_hw_best', {});
-  let list = [], idx = 0, writer = null, mistakes = 0, setName = '小一', mode = 'trace', strokeCount = 0;
+  const flags = store.get('vca_hw_flag', {}); // 掌握标记：1 已掌握 / -1 没掌握
+  let list = [], idx = 0, writer = null, mistakes = 0, setName = '一级', mode = 'trace', strokeCount = 0;
 
   const { toneFx, TONE_PENTA, speakZh } = window;
   const pyOf = (c) => window.pinyinPro ? window.pinyinPro.pinyin(c) : '';
@@ -17,10 +18,30 @@
   }
   function loadList(chars) { list = [...new Set(chars.filter(c => /[一-鿿]/.test(c)))]; idx = 0; renderChars(); open(0); }
   function renderChars() {
-    $('chars').innerHTML = list.map((c, i) => `<button class="${i === idx ? 'on' : ''}" data-i="${i}">${c}${best[c] ? `<i>${'★'.repeat(best[c])}</i>` : ''}</button>`).join('');
+    $('chars').innerHTML = list.map((c, i) => {
+      const f = flags[c];
+      const cls = [i === idx ? 'on' : '', f === 1 ? 'done' : '', f === -1 ? 'lag' : ''].join(' ').trim();
+      const tag = f === 1 ? '<b class="tag">✔</b>' : f === -1 ? '<b class="tag">✘</b>' : '';
+      return `<button class="${cls}" data-i="${i}">${c}${tag}${best[c] ? `<i>${'★'.repeat(best[c])}</i>` : ''}</button>`;
+    }).join('');
     $('chars').querySelectorAll('button').forEach(b => b.onclick = () => open(+b.dataset.i));
-    const done = list.filter(c => best[c]).length, stars = list.reduce((n, c) => n + (best[c] || 0), 0);
-    $('total').textContent = `本组已写 ${done} / ${list.length} 字 · 共 ${stars} ★`;
+    const done = list.filter(c => flags[c] === 1).length;
+    const written = list.filter(c => best[c]).length, stars = list.reduce((n, c) => n + (best[c] || 0), 0);
+    $('total').textContent = `本组已写 ${written}/${list.length} · 已掌握 ${done} · 共 ${stars} ★`;
+    refreshMaster();
+  }
+  function setFlag(c, v) { // v: 1 已掌握 / -1 没掌握 / 0 清除
+    if (v === 0) { if (Object.prototype.hasOwnProperty.call(flags, c)) delete flags[c]; }
+    else flags[c] = v;
+    store.set('vca_hw_flag', flags);
+    renderChars();
+  }
+  function refreshMaster() {
+    const f = list[idx] ? (flags[list[idx]] || 0) : 0;
+    document.querySelectorAll('#master button').forEach(b => {
+      const v = b.dataset.v;
+      b.classList.toggle('on', (v === 'done' && f === 1) || (v === 'lag' && f === -1) || (v === 'none' && f === 0));
+    });
   }
   function open(i) {
     idx = i; mistakes = 0; renderChars();
@@ -68,6 +89,14 @@
   $('customBtn').onclick = () => { const v = $('customIn').value.trim(); if (v) { setName = ''; renderSets(); loadList([...v]); } };
   $('customIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) $('customBtn').click(); });
   $('mode').querySelectorAll('button').forEach(b => b.onclick = () => { mode = b.dataset.m; $('mode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); open(idx); });
+  $('master').querySelectorAll('button').forEach(b => b.onclick = () => {
+    const c = list[idx]; if (!c) return;
+    const v = b.dataset.v;
+    if (v === 'none') { if (Object.prototype.hasOwnProperty.call(flags, c)) delete flags[c]; }
+    else flags[c] = v === 'done' ? 1 : -1;
+    store.set('vca_hw_flag', flags);
+    renderChars();
+  });
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => open(idx), 300); });
 
   renderSets(); loadList([...SETS[setName]]);
