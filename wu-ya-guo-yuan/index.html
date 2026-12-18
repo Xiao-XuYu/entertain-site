@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#8fd0f5">
+  <meta name="description" content="乌鸦果园：适合小朋友和家人的合作摘水果桌游。掷骰子摘水果，在乌鸦走到果园大门前摘完所有水果，全程中文语音提示。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="乌鸦果园">
+  <title>乌鸦果园 · 平板合作桌游</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-icon-180.png">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="f-apple" viewBox="0 0 40 40">
+        <path d="M20 11c-3-4-10-4-13 0-3 4-2 12 1 17 2 4 5 6 8 5 1 0 3-1 4-1s3 1 4 1c3 1 6-1 8-5 3-5 4-13 1-17-3-4-10-4-13 0z" fill="#e8413c"/>
+        <path d="M20 11c0-4 1-6 3-8" stroke="#7a4a21" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <path d="M22 7c3-3 7-3 9-1-2 3-6 4-9 1z" fill="#4caf50"/>
+        <ellipse cx="13" cy="18" rx="3" ry="4.5" fill="#fff" opacity=".35" transform="rotate(-18 13 18)"/>
+      </symbol>
+      <symbol id="f-pear" viewBox="0 0 40 40">
+        <path d="M20 9c-4 0-6 3-6 6 0 2-1 3-3 5-3 3-4 7-2 11 2 4 7 6 11 6s9-2 11-6c2-4 1-8-2-11-2-2-3-3-3-5 0-3-2-6-6-6z" fill="#f4cf35"/>
+        <path d="M20 9c0-3 1-5 2-7" stroke="#7a4a21" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <path d="M21 6c3-2 6-2 8 0-2 2-5 3-8 0z" fill="#4caf50"/>
+        <ellipse cx="15" cy="24" rx="2.6" ry="5" fill="#fff" opacity=".35" transform="rotate(10 15 24)"/>
+      </symbol>
+      <symbol id="f-plum" viewBox="0 0 40 40">
+        <ellipse cx="20" cy="23" rx="12" ry="13" fill="#7c4bc9"/>
+        <path d="M20 11c-1 8-1 16 0 24" stroke="#5a2fa0" stroke-width="1.6" fill="none" opacity=".7"/>
+        <path d="M20 10c0-3 1-5 3-6" stroke="#7a4a21" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <path d="M22 6c3-2 7-1 8 1-3 2-6 2-8-1z" fill="#4caf50"/>
+        <ellipse cx="14" cy="18" rx="3" ry="4.5" fill="#fff" opacity=".3" transform="rotate(-20 14 18)"/>
+      </symbol>
+      <symbol id="f-cherry" viewBox="0 0 40 40">
+        <path d="M14 24C16 16 20 10 22 5" stroke="#3f8f3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M27 26C25 18 23 11 22 5" stroke="#3f8f3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M22 5c3-3 7-3 9-1-3 3-6 3-9 1z" fill="#4caf50"/>
+        <circle cx="13" cy="27" r="7.5" fill="#d92b3a"/>
+        <circle cx="27" cy="28" r="7.5" fill="#e63946"/>
+        <ellipse cx="10.5" cy="24.5" rx="2" ry="3" fill="#fff" opacity=".35" transform="rotate(-25 10.5 24.5)"/>
+        <ellipse cx="24.5" cy="25.5" rx="2" ry="3" fill="#fff" opacity=".35" transform="rotate(-25 24.5 25.5)"/>
+      </symbol>
+      <symbol id="i-basket" viewBox="0 0 64 56">
+        <path d="M17 22C17 4 47 4 47 22" stroke="#a86a33" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M8 21h48l-6 27a5 5 0 0 1-5 4H19a5 5 0 0 1-5-4z" fill="#d18f4e"/>
+        <path d="M21 28l2 22M32 28v24M43 28l-2 22M12 36h40M10 45h44" stroke="#a86a33" stroke-width="2" fill="none" opacity=".65" stroke-linecap="round"/>
+        <rect x="5" y="17" width="54" height="9" rx="4.5" fill="#b0713a"/>
+        <rect x="8" y="18.5" width="48" height="2.5" rx="1.2" fill="#fff" opacity=".25"/>
+      </symbol>
+      <symbol id="i-crow" viewBox="0 0 80 80">
+        <path d="M50 48 L74 62 L68 48 L76 42 L52 40 Z" fill="#1a1f2b"/>
+        <path d="M34 64v7m0 0l-5 4m5-4l5 4M47 64v7m0 0l-5 4m5-4l5 4" stroke="#f7a21b" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <ellipse cx="40" cy="48" rx="23" ry="18" fill="#252b3a"/>
+        <ellipse cx="36" cy="54" rx="14" ry="9" fill="#2f3648"/>
+        <path class="wing" d="M36 42c9-4 21-2 26 8-7 5-19 6-27 0-4-3-3-6 1-8z" fill="#12161f"/>
+        <circle cx="24" cy="30" r="14" fill="#252b3a"/>
+        <path d="M20 17c1-4 5-6 9-5" stroke="#252b3a" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M13 28 L1 33 L13 37 Z" fill="#f7a21b"/>
+        <circle cx="23" cy="27" r="5.2" fill="#fff"/>
+        <circle cx="21.5" cy="27" r="2.8" fill="#12161f"/>
+        <circle cx="20.5" cy="25.8" r="1" fill="#fff"/>
+        <circle cx="31" cy="36" r="3" fill="#ff8f8f" opacity=".35"/>
+      </symbol>
+      <symbol id="i-gate" viewBox="0 0 64 52">
+        <path d="M16 48V28a16 16 0 0 1 32 0v20z" fill="#d9a566"/>
+        <path d="M32 12v36M23 18v30M41 18v30" stroke="#b0713a" stroke-width="2" opacity=".75"/>
+        <path d="M10 47.5V28a22 22 0 0 1 44 0v19.5" fill="none" stroke="#8a5526" stroke-width="7" stroke-linecap="round"/>
+        <path d="M10 47.5V28a22 22 0 0 1 44 0v19.5" fill="none" stroke="#b0713a" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="36.5" cy="32" r="2" fill="#ffd166" stroke="#8a5526" stroke-width="1"/>
+        <circle cx="24" cy="8.5" r="3" fill="#6cc65f"/>
+        <circle cx="32" cy="6.5" r="3.4" fill="#5cbb57"/>
+        <circle cx="40" cy="8.5" r="3" fill="#6cc65f"/>
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" fill="#5a6b7a"/>
+      </symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24">
+        <path d="M4 9v6h4l5 4V5L8 9z" fill="#5a6b7a"/>
+        <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#5a6b7a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24">
+        <path d="M4 9v6h4l5 4V5L8 9z" fill="#9aa5ae"/>
+        <path d="M16.5 9.5l5 5m0-5l-5 5" stroke="#c0503f" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-full" viewBox="0 0 24 24">
+        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="#5a6b7a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-full-exit" viewBox="0 0 24 24">
+        <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="#5a6b7a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-crow"/></svg>
+        <span>乌鸦果园</span>
+      </div>
+      <div class="turn-pill" id="turnPill" data-player="solo"><span class="dot"></span><span id="turnText">你的回合</span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="声音开关"></button>
+        <button class="icon-btn" id="homeBtn" type="button" aria-label="回到首页"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></button>
+        <button class="icon-btn" id="fullBtn" type="button" aria-label="全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-full"/></svg></button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="road-col">
+        <div class="road" id="road" data-pos="0" aria-label="乌鸦小路">
+          <div class="slot start" data-slot="0"><span class="sign">起点</span></div>
+          <div class="slot stone" data-slot="1"></div>
+          <div class="slot stone" data-slot="2"></div>
+          <div class="slot stone" data-slot="3"></div>
+          <div class="slot stone" data-slot="4"></div>
+          <div class="slot stone" data-slot="5"></div>
+          <div class="slot stone" data-slot="6"></div>
+          <div class="slot stone" data-slot="7"></div>
+          <div class="slot stone" data-slot="8"></div>
+          <div class="slot stone" data-slot="9"></div>
+          <div class="slot stone" data-slot="10"></div>
+          <div class="slot stone" data-slot="11"></div>
+          <div class="slot gate" data-slot="12">
+            <svg viewBox="0 0 64 52" aria-hidden="true"><use href="#i-gate"/></svg>
+            <span>果园大门</span>
+          </div>
+          <div class="crow" id="crow"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-crow"/></svg></div>
+        </div>
+        <button class="die" id="die" type="button" aria-label="掷骰子">
+          <span class="die-face" id="dieFace"></span>
+          <span class="die-label" id="dieLabel">点我掷骰子</span>
+        </button>
+      </section>
+
+      <section class="orchard-col">
+        <div class="hint" id="hint" aria-live="polite"></div>
+        <div class="orchard" id="orchard">
+          <button class="tree" type="button" data-fruit="apple" aria-label="苹果树">
+            <span class="canopy"><span class="fruits"></span></span>
+            <span class="trunk"></span>
+            <span class="label"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#f-apple"/></svg><span class="name">苹果</span><span class="count">10</span></span>
+            <span class="tap-hint">摘我</span>
+          </button>
+          <button class="tree" type="button" data-fruit="pear" aria-label="梨树">
+            <span class="canopy"><span class="fruits"></span></span>
+            <span class="trunk"></span>
+            <span class="label"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#f-pear"/></svg><span class="name">梨</span><span class="count">10</span></span>
+            <span class="tap-hint">摘我</span>
+          </button>
+          <button class="tree" type="button" data-fruit="plum" aria-label="李子树">
+            <span class="canopy"><span class="fruits"></span></span>
+            <span class="trunk"></span>
+            <span class="label"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#f-plum"/></svg><span class="name">李子</span><span class="count">10</span></span>
+            <span class="tap-hint">摘我</span>
+          </button>
+          <button class="tree" type="button" data-fruit="cherry" aria-label="樱桃树">
+            <span class="canopy"><span class="fruits"></span></span>
+            <span class="trunk"></span>
+            <span class="label"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#f-cherry"/></svg><span class="name">樱桃</span><span class="count">10</span></span>
+            <span class="tap-hint">摘我</span>
+          </button>
+          <div class="baskets" id="baskets">
+              <div class="basket" data-player="solo">
+                <div class="basket-head">
+                  <svg class="basket-ic" viewBox="0 0 64 56" aria-hidden="true"><use href="#i-basket"/></svg>
+                  <span class="basket-label">我的果篮</span>
+                  <span class="basket-badge">0</span>
+                </div>
+                <div class="basket-fruits">
+                  <span class="bf zero" data-fruit="apple"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#f-apple"/></svg><b>0</b></span>
+                  <span class="bf zero" data-fruit="pear"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#f-pear"/></svg><b>0</b></span>
+                  <span class="bf zero" data-fruit="plum"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#f-plum"/></svg><b>0</b></span>
+                  <span class="bf zero" data-fruit="cherry"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#f-cherry"/></svg><b>0</b></span>
+                </div>
+              </div>
+              <div class="basket" data-player="0" hidden>
+                <div class="basket-head">
+                  <svg class="basket-ic" viewBox="0 0 64 56" aria-hidden="true"><use href="#i-basket"/></svg>
+                  <span class="basket-label">玩家 1</span>
+                  <span class="basket-badge">0</span>
+                </div>
+                <div class="basket-fruits">
+                  <span class="bf zero" data-fruit="apple"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#f-apple"/></svg><b>0</b></span>
+                  <span class="bf zero" data-fruit="pear"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#f-pear"/></svg><b>0</b></span>
+                  <span class="bf zero" data-fruit="plum"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#f-plum"/></svg><b>0</b></span>
+                  <span class="bf zero" data-fruit="cherry"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#f-cherry"/></svg><b>0</b></span>
+                </div>
+              </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay show" id="homeScreen">
+    <div class="card home-card">
+      <div class="hero">
+        <svg class="hero-crow" viewBox="0 0 80 80" aria-hidden="true"><use href="#i-crow"/></svg>
+        <h1 class="title">乌鸦果园</h1>
+        <svg class="hero-basket" viewBox="0 0 64 56" aria-hidden="true"><use href="#i-basket"/></svg>
+      </div>
+      <p class="subtitle">经典合作桌游 · 平板版 · 1–2 人</p>
+      <button class="listen-btn" id="listenBtn" type="button" aria-label="听游戏规则"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg><span>听规则</span></button>
+      <ul class="rules">
+        <li class="speakable" data-voice="rule_1" role="button" tabindex="0">
+          <span class="ri mini"><svg viewBox="0 0 40 40"><use href="#f-apple"/></svg><svg viewBox="0 0 40 40"><use href="#f-pear"/></svg><svg viewBox="0 0 40 40"><use href="#f-plum"/></svg><svg viewBox="0 0 40 40"><use href="#f-cherry"/></svg></span>
+          <span>掷到<b>水果</b>：从对应的树上摘一个</span>
+          <svg class="speak-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg>
+        </li>
+        <li class="speakable" data-voice="rule_2" role="button" tabindex="0">
+          <span class="ri"><svg viewBox="0 0 64 56"><use href="#i-basket"/></svg></span>
+          <span>掷到<b>篮子</b>：任意摘 2 个水果</span>
+          <svg class="speak-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg>
+        </li>
+        <li class="speakable" data-voice="rule_3" role="button" tabindex="0">
+          <span class="ri"><svg viewBox="0 0 80 80"><use href="#i-crow"/></svg></span>
+          <span>掷到<b>乌鸦</b>：乌鸦沿着小路前进一步</span>
+          <svg class="speak-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg>
+        </li>
+        <li class="speakable" data-voice="rule_4" role="button" tabindex="0">
+          <span class="ri"><svg viewBox="0 0 64 52"><use href="#i-gate"/></svg></span>
+          <span>抢在乌鸦走满 <b>12 步</b> 前摘完 <b>40 个</b> 水果，大家就赢啦！</span>
+          <svg class="speak-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg>
+        </li>
+      </ul>
+      <div class="btn-row">
+        <button class="btn green" id="start1" type="button">1 人玩</button>
+        <button class="btn primary" id="start2" type="button">2 人玩</button>
+      </div>
+      <p class="foot-note">2 人模式轮流掷骰子，一起合作守护果园</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="endScreen">
+    <div class="card end-card" id="endCard">
+      <div class="end-icon" id="endIcon"></div>
+      <h2 class="end-title" id="endTitle"></h2>
+      <p class="end-desc" id="endDesc"></p>
+      <div class="end-stats" id="endStats"></div>
+      <div class="btn-row">
+        <button class="btn primary" id="againBtn" type="button">再玩一次</button>
+        <button class="btn ghost" id="endHomeBtn" type="button">回到首页</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/game.js"></script>
+  <script src="scripts/sw-register.js"></script>
+</body>
+</html>
