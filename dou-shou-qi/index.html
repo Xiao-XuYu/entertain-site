@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#7cc466">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="斗兽棋">
+<meta name="format-detection" content="telephone=no">
+<title>森林斗兽棋</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ffd68a'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle'%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-icon-180.png">
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <!-- animals -->
+  <symbol id="a-rat" viewBox="0 0 100 100">
+    <circle cx="24" cy="30" r="17" fill="#b7c0cc"/><circle cx="24" cy="30" r="9" fill="#f7b0c0"/>
+    <circle cx="76" cy="30" r="17" fill="#b7c0cc"/><circle cx="76" cy="30" r="9" fill="#f7b0c0"/>
+    <ellipse cx="50" cy="57" rx="30" ry="27" fill="#cdd5df"/>
+    <circle cx="39" cy="53" r="4.5" fill="#2a3140"/><circle cx="61" cy="53" r="4.5" fill="#2a3140"/>
+    <circle cx="40.5" cy="51.5" r="1.6" fill="#fff"/><circle cx="62.5" cy="51.5" r="1.6" fill="#fff"/>
+    <ellipse cx="50" cy="65" rx="7" ry="5.5" fill="#f089a2"/>
+    <path d="M50 70v4M50 74q-6 5-13 2M50 74q6 5 13 2" stroke="#7a8494" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="a-cat" viewBox="0 0 100 100">
+    <path d="M22 42 20 12 45 28Z" fill="#f6a23c"/><path d="M78 42 80 12 55 28Z" fill="#f6a23c"/>
+    <path d="M26 36 25 21 38 30Z" fill="#ffd0a1"/><path d="M74 36 75 21 62 30Z" fill="#ffd0a1"/>
+    <ellipse cx="50" cy="56" rx="31" ry="28" fill="#f6a23c"/>
+    <ellipse cx="50" cy="67" rx="17" ry="12" fill="#fff1dd"/>
+    <circle cx="38" cy="52" r="4.5" fill="#2a3140"/><circle cx="62" cy="52" r="4.5" fill="#2a3140"/>
+    <circle cx="39.5" cy="50.5" r="1.6" fill="#fff"/><circle cx="63.5" cy="50.5" r="1.6" fill="#fff"/>
+    <path d="M50 62l-5-3h10z" fill="#e56b7a"/>
+    <path d="M50 63q-4 5-9 3M50 63q4 5 9 3" stroke="#a65a1e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M23 57H11M23 63H12M77 57h12M77 63h11" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+  </symbol>
+  <symbol id="a-dog" viewBox="0 0 100 100">
+    <ellipse cx="19" cy="52" rx="12" ry="23" fill="#8a5a34"/><ellipse cx="81" cy="52" rx="12" ry="23" fill="#8a5a34"/>
+    <ellipse cx="50" cy="54" rx="30" ry="28" fill="#b57a47"/>
+    <ellipse cx="50" cy="67" rx="18" ry="13" fill="#f6e2c8"/>
+    <circle cx="39" cy="50" r="4.5" fill="#2a3140"/><circle cx="61" cy="50" r="4.5" fill="#2a3140"/>
+    <circle cx="40.5" cy="48.5" r="1.6" fill="#fff"/><circle cx="62.5" cy="48.5" r="1.6" fill="#fff"/>
+    <ellipse cx="50" cy="61" rx="7" ry="5" fill="#3a2a22"/>
+    <path d="M50 66v4M50 70q-6 6-12 1M50 70q6 6 12 1" stroke="#6b4526" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M44 77q6 9 12 0z" fill="#f07b8a"/>
+  </symbol>
+  <symbol id="a-wolf" viewBox="0 0 100 100">
+    <path d="M20 44 16 12 44 28Z" fill="#5c6b85"/><path d="M80 44 84 12 56 28Z" fill="#5c6b85"/>
+    <path d="M25 36 23 21 37 29Z" fill="#d7deea"/><path d="M75 36 77 21 63 29Z" fill="#d7deea"/>
+    <ellipse cx="50" cy="56" rx="31" ry="29" fill="#7787a3"/>
+    <ellipse cx="50" cy="67" rx="20" ry="14" fill="#e3e9f2"/>
+    <circle cx="39" cy="53" r="4" fill="#2a3140"/><circle cx="61" cy="53" r="4" fill="#2a3140"/>
+    <circle cx="40.5" cy="51.5" r="1.5" fill="#fff"/><circle cx="62.5" cy="51.5" r="1.5" fill="#fff"/>
+    <ellipse cx="50" cy="62" rx="7" ry="5" fill="#2f3a50"/>
+    <path d="M50 67v4M50 71q-5 4-10 2M50 71q5 4 10 2" stroke="#42506b" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="a-leopard" viewBox="0 0 100 100">
+    <circle cx="21" cy="33" r="12" fill="#f2c230"/><circle cx="79" cy="33" r="12" fill="#f2c230"/>
+    <circle cx="21" cy="33" r="6" fill="#c98a1a"/><circle cx="79" cy="33" r="6" fill="#c98a1a"/>
+    <ellipse cx="50" cy="56" rx="31" ry="28" fill="#f7cf48"/>
+    <circle cx="30" cy="40" r="4" fill="#8a5a12"/><circle cx="50" cy="33" r="4" fill="#8a5a12"/><circle cx="70" cy="40" r="4" fill="#8a5a12"/>
+    <circle cx="26" cy="62" r="3.5" fill="#8a5a12"/><circle cx="74" cy="62" r="3.5" fill="#8a5a12"/>
+    <ellipse cx="50" cy="67" rx="18" ry="12" fill="#fff3cf"/>
+    <circle cx="38" cy="53" r="4.5" fill="#2a3140"/><circle cx="62" cy="53" r="4.5" fill="#2a3140"/>
+    <circle cx="39.5" cy="51.5" r="1.6" fill="#fff"/><circle cx="63.5" cy="51.5" r="1.6" fill="#fff"/>
+    <path d="M50 63l-5-3h10z" fill="#8a5a12"/>
+    <path d="M50 64q-4 5-9 3M50 64q4 5 9 3" stroke="#8a5a12" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="a-tiger" viewBox="0 0 100 100">
+    <circle cx="21" cy="31" r="11" fill="#ee8a2a"/><circle cx="79" cy="31" r="11" fill="#ee8a2a"/>
+    <circle cx="21" cy="31" r="5.5" fill="#ffd9a8"/><circle cx="79" cy="31" r="5.5" fill="#ffd9a8"/>
+    <ellipse cx="50" cy="56" rx="31" ry="28" fill="#f59a34"/>
+    <path d="M42 32q8 6 16 0M36 39h10M64 39h-10" stroke="#4a2a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M20 58h10M22 66h9M80 58h-10M78 66h-9" stroke="#4a2a10" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="50" cy="67" rx="19" ry="13" fill="#fff1df"/>
+    <circle cx="38" cy="54" r="4.5" fill="#2a3140"/><circle cx="62" cy="54" r="4.5" fill="#2a3140"/>
+    <circle cx="39.5" cy="52.5" r="1.6" fill="#fff"/><circle cx="63.5" cy="52.5" r="1.6" fill="#fff"/>
+    <path d="M50 63l-5-3h10z" fill="#d96b6b"/>
+    <path d="M50 64q-4 5-9 3M50 64q4 5 9 3" stroke="#4a2a10" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="a-lion" viewBox="0 0 100 100">
+    <circle cx="15" cy="22" r="10" fill="#d97c1e"/><circle cx="85" cy="22" r="10" fill="#d97c1e"/>
+    <circle cx="50" cy="55" r="42" fill="#d97c1e"/>
+    <circle cx="50" cy="55" r="34" fill="#e8932e"/>
+    <circle cx="50" cy="54" r="27" fill="#ffd68a"/>
+    <circle cx="38" cy="51" r="4.5" fill="#2a3140"/><circle cx="62" cy="51" r="4.5" fill="#2a3140"/>
+    <circle cx="39.5" cy="49.5" r="1.6" fill="#fff"/><circle cx="63.5" cy="49.5" r="1.6" fill="#fff"/>
+    <ellipse cx="50" cy="64" rx="18" ry="12" fill="#fff3d9"/>
+    <path d="M50 60l-5-3h10z" fill="#8a4a1a"/>
+    <path d="M50 61q-4 5-9 3M50 61q4 5 9 3" stroke="#8a4a1a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="a-elephant" viewBox="0 0 100 100">
+    <ellipse cx="18" cy="52" rx="16" ry="24" fill="#8ea4c9"/><ellipse cx="82" cy="52" rx="16" ry="24" fill="#8ea4c9"/>
+    <ellipse cx="18" cy="54" rx="9" ry="15" fill="#c7d6ee"/><ellipse cx="82" cy="54" rx="9" ry="15" fill="#c7d6ee"/>
+    <ellipse cx="50" cy="48" rx="27" ry="29" fill="#a9bcdc"/>
+    <path d="M50 62q-2 16 2 24 0 8-10 6" stroke="#a9bcdc" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M40 66q-4 8-14 8M60 66q4 8 14 8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="38" cy="45" r="4.5" fill="#2a3140"/><circle cx="62" cy="45" r="4.5" fill="#2a3140"/>
+    <circle cx="39.5" cy="43.5" r="1.6" fill="#fff"/><circle cx="63.5" cy="43.5" r="1.6" fill="#fff"/>
+  </symbol>
+  <!-- ui icons -->
+  <symbol id="i-sound" viewBox="0 0 24 24">
+    <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+    <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24">
+    <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+    <path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 24 24">
+    <path d="M4 5.5c3-1 6-1 8 .5 2-1.5 5-1.5 8-.5V19c-3-1-6-1-8 .5-2-1.5-5-1.5-8-.5V5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 24 24">
+    <path d="M4 11.5 12 4l8 7.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-full" viewBox="0 0 24 24">
+    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24">
+    <path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24">
+    <path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z" fill="#ffd34d" stroke="#c98a12" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="12" cy="5" r="1.8" fill="#fff"/><circle cx="3.5" cy="8" r="1.6" fill="#fff"/><circle cx="20.5" cy="8" r="1.6" fill="#fff"/>
+  </symbol>
+  <symbol id="i-den" viewBox="0 0 24 24">
+    <path d="M3 20V12a9 9 0 0 1 18 0v8h-5.5v-5a3.5 3.5 0 0 0-7 0v5H3z" fill="#8a4a1a"/>
+    <path d="M7 9a6 6 0 0 1 10 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+  </symbol>
+  <symbol id="i-trap" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5" fill="none" stroke="#b45309" stroke-width="2.4" stroke-dasharray="5 3"/>
+    <path d="M12 7.5 15.5 14h-7L12 7.5z" fill="#b45309"/>
+  </symbol>
+  <symbol id="i-water" viewBox="0 0 24 24">
+    <path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0" fill="none" stroke="#2f8fd8" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#a-lion"/></svg>
+      <span>森林斗兽棋</span>
+    </div>
+    <div class="turn-pill" id="turnPill" data-side="none">
+      <span class="dot"></span><span id="turnText">森林斗兽棋</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="soundBtn" type="button" aria-label="声音开关" title="声音开关"><svg viewBox="0 0 24 24" aria-hidden="true"><use id="soundIcon" href="#i-sound"/></svg></button>
+      <button class="icon-btn" id="rulesBtn" type="button" aria-label="看看规则" title="看看规则"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></button>
+      <button class="icon-btn" id="retryBtn" type="button" aria-label="重新开始" title="重新开始"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+      <button class="icon-btn" id="homeBtn" type="button" aria-label="回到首页" title="回到首页"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></button>
+      <button class="icon-btn" id="fullBtn" type="button" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-full"/></svg></button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <aside class="side side-left" id="ladderPanel" aria-label="谁吃谁力量阶梯">
+      <h2 class="side-title">谁吃谁</h2>
+      <div class="ladder" id="ladder"></div>
+      <div class="ladder-loop" id="ladderLoop" role="button" tabindex="0" data-type="rat" aria-label="小老鼠吃掉大象">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#a-rat"/></svg>
+        <span>小老鼠</span>
+        <b>吃掉</b>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#a-elephant"/></svg>
+        <span>大象</span>
+      </div>
+    </aside>
+
+    <section class="board-col">
+      <div class="board-head">
+        <div class="team-chip red" id="chipRed"><span class="chip-dot"></span><span>红队</span><b id="cntRed">8</b></div>
+        <div class="hint" id="hint" aria-live="polite">选一个玩法开始吧！</div>
+        <div class="team-chip blue" id="chipBlue"><span class="chip-dot"></span><span>蓝队</span><b id="cntBlue">8</b></div>
+      </div>
+      <div class="board-frame" id="boardFrame">
+        <div class="board" id="board" aria-label="斗兽棋棋盘">
+          <div class="cells" id="cells"></div>
+          <div class="pieces" id="pieces"></div>
+          <div class="hints" id="hints"></div>
+          <div class="fx" id="fxLayer" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side side-right" id="trayPanel" aria-label="被吃掉的小动物">
+      <h2 class="side-title">被吃掉的小动物</h2>
+      <div class="tray red">
+        <span class="tray-label">红队失去</span>
+        <div class="tray-items" id="trayRed"></div>
+      </div>
+      <div class="tray blue">
+        <span class="tray-label">蓝队失去</span>
+        <div class="tray-items" id="trayBlue"></div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-dot"></span>绿色圆圈是能走的地方，红色圈圈是可以吃掉的小动物。
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- 首页 -->
+<div class="overlay show" id="homeScreen">
+  <div class="card home-card">
+    <div class="hero">
+      <span class="hero-token blue"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#a-elephant"/></svg></span>
+      <span class="hero-vs">VS</span>
+      <span class="hero-token red"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#a-lion"/></svg></span>
+      <span class="hero-rat" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#a-rat"/></svg></span>
+    </div>
+    <h1 class="title">森林斗兽棋</h1>
+    <p class="subtitle">经典斗兽棋 · 平板版 · 1–2 人</p>
+    <button class="listen-btn" id="listenBtn" type="button" aria-label="听游戏规则">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg><span>听规则</span>
+    </button>
+    <ul class="rules" id="homeRules">
+      <li class="speakable" data-voice="rule_1" role="button" tabindex="0">
+        <span class="ri"><span class="demo-pick"><i class="demo-dot"></i></span></span>
+        <span>先点自己的小动物，再点<b>绿色圆圈</b>走一步</span>
+        <svg class="speak-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg>
+      </li>
+      <li class="speakable" data-voice="rule_2" role="button" tabindex="0">
+        <span class="ri mini"><svg viewBox="0 0 100 100"><use href="#a-elephant"/></svg><svg viewBox="0 0 100 100"><use href="#a-lion"/></svg><svg viewBox="0 0 100 100"><use href="#a-rat"/></svg></span>
+        <span><b>大的吃小的</b>：老鼠最小，却能吃掉大象！</span>
+        <svg class="speak-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg>
+      </li>
+      <li class="speakable" data-voice="rule_3" role="button" tabindex="0">
+        <span class="ri"><svg viewBox="0 0 100 100"><use href="#a-tiger"/></svg><svg viewBox="0 0 24 24"><use href="#i-water"/></svg></span>
+        <span>老鼠会游泳，狮虎会跳河，走进<b>陷阱</b>会变弱</span>
+        <svg class="speak-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg>
+      </li>
+      <li class="speakable" data-voice="rule_4" role="button" tabindex="0">
+        <span class="ri"><svg viewBox="0 0 24 24"><use href="#i-den"/></svg></span>
+        <span>走进对方<b>兽穴</b>，或者吃光对方就赢啦！</span>
+        <svg class="speak-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg>
+      </li>
+    </ul>
+    <div class="btn-row">
+      <button class="btn green" id="startSolo" type="button">一个人玩</button>
+      <button class="btn primary" id="startDuo" type="button">两个人玩</button>
+    </div>
+    <p class="foot-note">一个人玩：你当蓝队，小电脑当红队　·　两个人玩：蓝队先走，轮流点自己的小动物</p>
+  </div>
+</div>
+
+<!-- 规则 -->
+<div class="overlay top-layer" id="rulesScreen">
+  <div class="card rules-card">
+    <button class="close-btn" id="rulesClose" type="button" aria-label="关闭规则"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h1 class="title small-title">游戏规则</h1>
+    <ul class="rules" id="rulesList">
+      <li class="speakable" data-voice="rule_1" role="button" tabindex="0">
+        <span class="ri"><span class="demo-pick"><i class="demo-dot"></i></span></span>
+        <span>先点自己的小动物，再点<b>绿色圆圈</b>走一步</span>
+        <svg class="speak-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg>
+      </li>
+      <li class="speakable" data-voice="rule_2" role="button" tabindex="0">
+        <span class="ri mini"><svg viewBox="0 0 100 100"><use href="#a-elephant"/></svg><svg viewBox="0 0 100 100"><use href="#a-lion"/></svg><svg viewBox="0 0 100 100"><use href="#a-rat"/></svg></span>
+        <span><b>大的吃小的</b>：老鼠最小，却能吃掉大象！</span>
+        <svg class="speak-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg>
+      </li>
+      <li class="speakable" data-voice="rule_3" role="button" tabindex="0">
+        <span class="ri"><svg viewBox="0 0 100 100"><use href="#a-tiger"/></svg><svg viewBox="0 0 24 24"><use href="#i-water"/></svg></span>
+        <span>老鼠会游泳，狮虎会跳河，走进<b>陷阱</b>会变弱</span>
+        <svg class="speak-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg>
+      </li>
+      <li class="speakable" data-voice="rule_4" role="button" tabindex="0">
+        <span class="ri"><svg viewBox="0 0 24 24"><use href="#i-den"/></svg></span>
+        <span>走进对方<b>兽穴</b>，或者吃光对方就赢啦！</span>
+        <svg class="speak-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg>
+      </li>
+    </ul>
+    <div class="rules-ladder" id="rulesLadder" aria-label="力量阶梯"></div>
+    <p class="rules-note">小提示：棋子旁边的小圆点表示力量，点越多力气越大。尖尖的橙色格子是<b>陷阱</b>，金色的小山洞是<b>兽穴</b>。</p>
+    <button class="btn primary" id="rulesOk" type="button">知道啦</button>
+  </div>
+</div>
+
+<!-- 结算 -->
+<div class="overlay" id="endScreen">
+  <div class="card end-card" id="endCard">
+    <div class="end-icon" id="endIcon"></div>
+    <h2 class="end-title" id="endTitle"></h2>
+    <p class="end-desc" id="endDesc"></p>
+    <div class="end-stats" id="endStats"></div>
+    <div class="btn-row">
+      <button class="btn primary" id="againBtn" type="button">再玩一次</button>
+      <button class="btn ghost" id="endHomeBtn" type="button">回到首页</button>
+    </div>
+  </div>
+</div>
+
+<script src="scripts/game.js"></script>
+<script src="scripts/sw-register.js"></script>
+</body>
+</html>

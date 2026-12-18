@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "frozen": false,
+  "userWords": "使用 D:\\files\\ai\\sites\\zhua-lao-yin\\.ref\\Game-Anything skill 新建做一个斗兽棋游戏网站，给幼儿园小朋友玩。支持多人游戏。参考wu-ya-guo-yuan，支持发到线上。",
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "新建做一个斗兽棋游戏网站，给幼儿园小朋友玩",
+      "text": "做一个给 4-6 岁幼儿园小朋友玩的斗兽棋网站：7×9 棋盘、双方各 8 只动物（鼠猫狗狼豹虎狮象），用大字、大按钮、中文语音和绿色可走提示，让不识字的小朋友也能自己玩。",
+      "check": {
+        "kind": "visual",
+        "look": "The 7x9 forest board shows 16 cute animal tokens, a turn banner, a hint bubble and big 一个人玩 / 两个人玩 buttons; every piece and target is large and colourful."
+      }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "支持多人游戏",
+      "text": "支持两个小朋友在同一台平板上轮流对战（蓝队 vs 红队，热座轮流走棋），并支持一个人和电脑小对手玩。",
+      "check": {
+        "kind": "play",
+        "look": "Clicking 两个人玩 starts a duo game where blue moves, then red, with the turn pill switching 蓝队/红队; clicking 一个人玩 starts a solo game against the computer which replies automatically."
+      }
+    },
+    {
+      "id": "R3",
+      "source": "user",
+      "quote": "参考wu-ya-guo-yuan",
+      "text": "沿用乌鸦果园的做法：纯静态 HTML/CSS/JS、可选规则可听、1 人/2 人按钮、HUD 声音/首页/全屏按钮、edge-tts 中文语音、WebAudio 音效、PWA 离线缓存、横竖屏自适应，以及 .playwright-mcp 下的 E2E 脚本。",
+      "check": {
+        "kind": "play",
+        "look": "Home screen has 听规则 + speakable rule rows + 一个人玩/两个人玩; HUD has sound, rules, home and fullscreen buttons; manifest + service worker register; portrait and landscape layouts both fit without page scroll."
+      }
+    },
+    {
+      "id": "R4",
+      "source": "domain",
+      "quote": "斗兽棋",
+      "text": "遵循标准斗兽棋规则：8 种动物按力量吃子（大的吃小的、同级可互吃），鼠吃象、象不能吃鼠；鼠可进小河，狮虎可跳过小河（河中有鼠不能跳）；对方陷阱内的棋子可被任意对方棋子吃掉；走进对方兽穴或吃光对方即胜；无子可动判负；三次重复或无吃子步数过多判和。",
+      "check": {
+        "kind": "play",
+        "look": "Legal-move generator is unit-tested in E2E: rat beats elephant, elephant cannot take rat, lion/tiger jump across river unless a rat blocks, trap weakens defender, own den blocked, enemy den wins, no moves loses, repetition draws."
+      }
+    },
+    {
+      "id": "R5",
+      "source": "user",
+      "quote": "给幼儿园小朋友玩",
+      "text": "小朋友不用记规则：点自己的动物后，绿色圆圈标出所有能走的格子，红色圈圈标出能吃掉的小动物；每一步都有语音提示和温和的纠错语音；左侧“谁吃谁”力量阶梯点一下就会念出动物名字和力量。",
+      "check": {
+        "kind": "play",
+        "look": "Selecting a piece shows green dots for empty targets and red 吃 rings for captures; tapping an illegal square shakes and speaks 这里不能走哦; clicking a ladder animal speaks its clip."
+      }
+    },
+    {
+      "id": "R6",
+      "source": "user",
+      "quote": "支持发到线上",
+      "text": "提供 deploy.sh，把游戏镜像到 /d/files/items/entertain-site/dou-shou-qi 并提交推送，线上地址 https://xiao-xuyu.github.io/entertain-site/dou-shou-qi/ ；PWA manifest、图标、service worker 齐全，离线可玩。",
+      "check": {
+        "kind": "play",
+        "look": "deploy.sh mirrors without .playwright-mcp/tools/.env/AGENTS.md/deploy.sh, commits and pushes to entertain-site; online URL returns the game HTML with 200."
+      }
+    },
+    {
+      "id": "R7",
+      "source": "user",
+      "quote": "给幼儿园小朋友玩",
+      "text": "没有倒计时、没有会输掉惩罚的压力；声音可一键静音；按钮和棋子触控区域够大；横屏平板 1280×720 与竖屏平板 768×1024 都不出现页面滚动条。",
+      "check": {
+        "kind": "visual",
+        "look": "No timer UI exists; sound button toggles mute for voice and SFX; layout fits inside 1280x720 and 768x1024 with board fully visible."
+      }
+    },
+    {
+      "id": "R8",
+      "source": "user",
+      "quote": "参考wu-ya-guo-yuan",
+      "text": "在本地 debug Chrome（CDP 8222）上用 Playwright 跑 E2E 脚本验证首页、单人、双人、规则引擎、胜负判定与竖屏布局。",
+      "check": {
+        "kind": "play",
+        "look": ".playwright-mcp/e2e.py runs against http://localhost:6174 and reports all checks passing."
+      }
+    }
+  ]
+}

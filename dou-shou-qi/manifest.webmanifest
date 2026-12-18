@@ -1,0 +1,26 @@
+{
+  "name": "森林斗兽棋 · 幼儿园小朋友的斗兽棋",
+  "short_name": "斗兽棋",
+  "description": "给幼儿园小朋友玩的森林斗兽棋：大象吃狮子，老鼠吃大象，过小河、跳大河、躲陷阱，先闯进对方兽穴或吃光对方就赢。支持 1 人打电脑和 2 人同屏轮流对战，全程中文语音指导。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#8fd0f5",
+  "theme_color": "#7cc466",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

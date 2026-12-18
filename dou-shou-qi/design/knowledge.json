@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "goal": "在森林斗兽棋盘上认识八种动物的力量顺序与循环克制，练习轮流走棋、观察空间位置，并理解小河的游泳/跳河与陷阱兽穴规则，先到达对方兽穴或吃光对方的小动物就获胜。",
+  "player": "4-6 岁幼儿园小朋友，识字不多，能认识常见动物；靠看图、听语音、点绿色提示圆圈来玩，需要大人偶尔帮忙读一读规则。",
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "concept",
+      "statement": "八种动物从强到弱排成阶梯：象(8) > 狮(7) > 虎(6) > 豹(5) > 狼(4) > 狗(3) > 猫(2) > 鼠(1)。力量大的可以吃掉力量小的或同级的；力量小的不能吃力量大的。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "“>”表示可以吃；“同级”表示双方都可以吃对方。",
+      "misconception": "以为老虎一定吃老鼠、或者小动物永远吃不了大动物。",
+      "misconceptionSource": "只按体型大小直觉判断。",
+      "mechanic": "canCapture：当攻击方等级 >= 防守方等级时允许吃掉（陆地、非陷阱情形）。",
+      "verification": "E2E 断言：狮吃虎=true、虎吃狮=false、狼吃狼=true、猫吃狗=false。"
+    },
+    {
+      "id": "K2",
+      "kind": "concept",
+      "statement": "小老鼠是特别的：它能吃掉大象，大象却吃不了老鼠。但水里的老鼠不能吃岸上的大象。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "老鼠必须在陆地上才能吃大象；陷阱里的大象被任意对方棋子吃（见 K5）。",
+      "misconception": "以为大象最大所以什么都不怕。",
+      "misconceptionSource": "忽略斗兽棋经典的“鼠吃象”循环克制。",
+      "mechanic": "canCapture：rat 攻击 elephant 在陆地上=true；elephant 攻击 rat=false；rat 在水里攻击岸上任何动物=false。",
+      "verification": "E2E 断言：rat 吃 elephant=true；elephant 吃 rat=false；水中 rat 不能吃岸上 elephant。"
+    },
+    {
+      "id": "K3",
+      "kind": "rule",
+      "statement": "每种动物每次只能横着或竖着走一格，不能斜着走；不能走到自己的小动物身上，也不能走进自己的兽穴。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "狮虎跳河是例外，可以一次越过整条小河。",
+      "misconception": "以为可以斜着走或走两格。",
+      "misconceptionSource": "把象棋/国际象棋的走法混淆。",
+      "mechanic": "getMoves 对普通棋子只生成上下左右一格的落点，排除己方棋子与己方兽穴。",
+      "verification": "E2E 断言：初始蓝鼠在 (0,6) 只有 (0,5) 一步（(1,6) 被己方豹挡住，(0,7) 空可走？按摆法 (0,7) 为空 → 2 步）；不存在斜线落点。"
+    },
+    {
+      "id": "K4",
+      "kind": "rule",
+      "statement": "小河在棋盘中间（第 3、4 行的第 1、2、4、5 列，共 8 格）。只有小老鼠可以下水，在水里能横竖游一格；其他动物不能进入小河。岸上的动物（除老鼠吃老鼠外）不能吃水里的老鼠；水里的老鼠也不能吃岸上的动物。狮子和老虎可以从岸上沿直线跳过小河，直接落到对岸，但河里有老鼠挡着时就跳不过去。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "跳河时落点可以吃子（按 K1/K2 判断）；河中有任意一方的老鼠都会挡住狮虎跳跃。",
+      "misconception": "以为大象也能下水，或者狮虎能飞过有老鼠的河。",
+      "misconceptionSource": "忽略河中的阻挡规则。",
+      "mechanic": "getMoves：rat 可进水面；lion/tiger 遇水面时沿方向扫过连续水格，若途中无鼠且下一格为陆地（非己方棋子/己方兽穴，可吃则吃）则生成跳跃落点；非鼠棋子不能攻击水中的鼠。",
+      "verification": "E2E 断言：rat 可走到水上；lion 从 (0,2) 可跳到 (0,5) 当河道为空；在 (0,3) 放入任意鼠后 (0,5) 不再是合法落点。"
+    },
+    {
+      "id": "K5",
+      "kind": "rule",
+      "statement": "每个兽穴旁边有三格陷阱（红方陷阱在 (2,0)(4,0)(3,1)，蓝方陷阱在 (2,8)(4,8)(3,7)）。走进对方陷阱的小动物会变弱，对方随便哪只动物都能吃掉它（包括老鼠吃象、象吃鼠的例外）。自己的棋子走进自己的陷阱不会变弱。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "“变弱”只在它待在对方陷阱里时生效；离开陷阱就恢复正常。",
+      "misconception": "以为自己的陷阱也会害自己，或陷阱里的动物还能正常打架。",
+      "misconceptionSource": "分不清“对方陷阱”与“自己陷阱”。",
+      "mechanic": "canCapture：若防守方所在格是攻击方这一侧的陷阱 → 直接 true（在 K1/K2 等级判断之前）；己方陷阱不触发。",
+      "verification": "E2E 断言：蓝象走到红方陷阱 (2,0) 后，红猫可以吃它=true；红鼠站在蓝方陷阱里、蓝象可以吃它=true。"
+    },
+    {
+      "id": "K6",
+      "kind": "rule",
+      "statement": "红方兽穴在 (3,0)，蓝方兽穴在 (3,8)。谁的小动物走进对方的兽穴，谁就立刻获胜；自己的兽穴不能进。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "兽穴是棋盘格，不算陷阱；走进对方兽穴不需要再战斗。",
+      "misconception": "以为走到对方兽穴要停下来等一步，或者以为可以回自己兽穴。",
+      "misconceptionSource": "把兽穴当成普通格子。",
+      "mechanic": "执行移动后若落点 === 对方兽穴 → winner = 移动方，reason='den'，弹出胜利画面。",
+      "verification": "E2E 断言：把蓝豹放到 (3,7)（需在蓝方陷阱格？(3,7) 是蓝方陷阱；(3,8) 是蓝方兽穴，不是红方）——蓝要进红兽穴 (3,0)。测试用调试接口把蓝狼放在 (3,1) 再走到 (3,0) → 水？(3,1) 是红方陷阱，合法可进入；蓝狼从 (3,1) 走到红兽穴 (3,0) 立即获胜。"
+    },
+    {
+      "id": "K7",
+      "kind": "rule",
+      "statement": "把对方的小动物全部吃掉也获胜。如果轮到某一方却没有任何一步可以走，这一方就输了。同一局面出现三次，或者连续 80 步双方都没有吃子，判为平局（小动物们累啦）。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "对小朋友来说平局叫作“小动物们累啦”，不设惩罚。",
+      "misconception": "以为只有闯进兽穴才能赢。",
+      "misconceptionSource": "只知道一种胜利方式。",
+      "mechanic": "checkEnd：对方棋子为 0 → 胜；当前方 getMoves 为空 → 胜；重复局面计数 >=3 或 noCapturePlies>=80 → 平局。",
+      "verification": "E2E 断言：移除所有红子后走一步 → 蓝胜 reason='noPieces'；构造困毙局面 → 胜 reason='noMoves'。"
+    },
+    {
+      "id": "K8",
+      "kind": "concept",
+      "statement": "两个人玩时轮流走棋：蓝队先走，走完一步就轮到红队，再走完轮到蓝队，谁的回合谁点自己的小动物；不能连走两步，也不能替对方走。一个人玩时，小朋友当蓝队，电脑小对手当红队。",
+      "source": "user",
+      "boundary": "exact",
+      "boundaryNote": "电脑思考时小朋友不能点棋盘。",
+      "misconception": "以为可以连着走自己的动物，或者在对方回合抢着点。",
+      "misconceptionSource": "还没建立轮流规则。",
+      "mechanic": "state.turn 只允许当前方棋子被选中；对方回合点击会提示“这是对方的小动物，要点自己的哦”或“轮到红队啦”。",
+      "verification": "E2E 断言：双人模式下蓝走一步后 turn='red'，此时点蓝子不改变选中状态；红走一步后 turn='blue'。"
+    }
+  ]
+}

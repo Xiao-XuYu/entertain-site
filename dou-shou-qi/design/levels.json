@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "sessionMinutes": 8,
+  "beats": [
+    {
+      "id": "first-step",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": ["K1", "K3", "K8"],
+      "newConcepts": ["点自己的小动物", "绿色圆圈是能走的格子", "蓝队和红队轮流走"],
+      "goal": "开局第一步：小朋友点一只蓝色小动物，看到绿色圆圈；点绿色圆圈走一步。双人模式随后轮到红队。",
+      "minutes": 1
+    },
+    {
+      "id": "big-eats-small",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": ["K1", "K2"],
+      "newConcepts": ["大的吃小的", "同级可以互吃", "红色圈圈表示可以吃"],
+      "goal": "当两只动物靠近时，选中自己的动物会看到红色“吃”圈圈；吃掉对方一只动物时出现语音“哇，吃掉啦！”。",
+      "minutes": 2
+    },
+    {
+      "id": "rat-vs-elephant",
+      "kind": "teach",
+      "intendedDifficulty": 2,
+      "rules": ["K2", "K4"],
+      "newConcepts": ["小老鼠能吃掉大象", "小老鼠会游泳", "水里的鼠和岸上的动物互相吃不到"],
+      "goal": "把老鼠移到小河边再下水，看到它在蓝色水格里；把大象和老鼠摆到陆地相邻，验证老鼠能吃大象。",
+      "minutes": 2
+    },
+    {
+      "id": "lion-tiger-jump",
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": ["K4"],
+      "newConcepts": ["狮子和老虎能跳过小河", "河里有老鼠时跳不过去"],
+      "goal": "让狮子或老虎在河边选中，看到对岸出现绿色跳河落点；河中有老鼠时该落点消失。",
+      "minutes": 1
+    },
+    {
+      "id": "traps-and-den",
+      "kind": "practise",
+      "intendedDifficulty": 3,
+      "rules": ["K5", "K6", "K7"],
+      "newConcepts": ["走进对方陷阱会变弱", "走进对方兽穴立刻获胜", "吃光对方也获胜"],
+      "goal": "棋子走进橙色的对方陷阱后，对方任意棋子都能吃它；小动物走到最上面的红兽穴或最下面的蓝兽穴时弹出胜利画面。",
+      "minutes": 1
+    },
+    {
+      "id": "duo-rematch",
+      "kind": "assess",
+      "intendedDifficulty": 3,
+      "rules": ["K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8"],
+      "newConcepts": ["完整对局", "再玩一次", "回到首页换模式"],
+      "goal": "两个小朋友完成一局双人对战，看到胜利/平局画面后点“再玩一次”重新开局或“回到首页”换模式。",
+      "minutes": 1
+    }
+  ]
+}

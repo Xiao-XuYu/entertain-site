@@ -1,0 +1,33 @@
+{
+  "id": "dou-shou-qi",
+  "license": { "code": "MIT" },
+  "title": "森林斗兽棋",
+  "subtitle": "Forest Animal Chess",
+  "pipeline": 2,
+  "tagline": "八种小动物排成力量阶梯：大象吃狮子，老鼠吃大象；过小河、跳大河、躲陷阱，先闯进对方兽穴或吃光对手就赢。",
+  "domain": "Jungle chess (斗兽棋 / Animal Chess): rank hierarchy, the rat-beats-elephant cycle, river swimming, lion/tiger river jumps, traps and dens.",
+  "knowledgeGoal": "认识八种动物的力量顺序（象>狮>虎>豹>狼>狗>猫>鼠）和循环克制（鼠吃象）；知道鼠能下水、狮虎能跳河、进对方陷阱会变弱、进对方兽穴或吃光对方即获胜。",
+  "genre": "kids turn-based board game / hot-seat multiplayer",
+  "playerModes": ["single", "duo"],
+  "audience": "kindergarten children (4-6 years) with a parent nearby",
+  "minutes": 8,
+  "entry": "index.html",
+  "viewport": { "width": 1280, "height": 720 },
+  "version": "0.1.0",
+  "onboarding": {
+    "firstAction": "#startSolo"
+  },
+  "play": {
+    "mode": "open",
+    "steps": [
+      { "click": "#startSolo", "expect": "轮到你啦，点一只蓝色的小动物吧！" },
+      { "click": ".piece[data-side=\"blue\"][data-type=\"rat\"]", "expect": "绿色圆圈就是能走的地方" },
+      { "click": ".hint-dot[data-x=\"0\"][data-y=\"5\"]", "expect": "小老鼠往前走了一步，轮到小电脑了" }
+    ]
+  },
+  "firstlook": "A sunlit forest board of 7 by 9 grass tiles with a blue river in the middle, red den at the top and blue den at the bottom, sixteen round animal tokens (lion, tiger, elephant...), a power ladder panel on the left, a hint bubble, and a home card with rules and 一个人玩 / 两个人玩 buttons.",
+  "accessibility": {
+    "voice": "pre-generated zh-CN voice clips (voice/*.mp3, made with edge-tts) read the rules, turn prompt, captures, jumps, traps and results; every animal on the ladder says its name and power; all sounds can be muted with the HUD sound button; HUD fullscreen button toggles document fullscreen",
+    "touch": "board cells and pieces are large (board fits the full stage height; pieces >= 48px), legal targets are big dots, no timers or reading-dependent steps"
+  }
+}
