@@ -1,0 +1,32 @@
+{
+  "id": "eagle-city",
+  "license": { "code": "MIT" },
+  "title": "老鹰城喂宝宝",
+  "subtitle": "Eagle City: Feed the Babies",
+  "pipeline": 2,
+  "tagline": "翻开卡片，把水果和鹰蛋配成一对，让水果飞进老鹰城的四个窝，一点一点喂饱老鹰一家四口。",
+  "domain": "Early-childhood categorization and memory: telling food (fruit) apart from animals' eggs (eagle eggs), and matching one of each.",
+  "knowledgeGoal": "翻牌找出同类卡：一边是吃的（水果），一边是老鹰下的蛋（蛋），配成一对才算成功；两边都是水果或两边都是蛋要换一组重来。",
+  "genre": "kids memory / matching board game",
+  "playerModes": ["single"],
+  "audience": "kindergarten children (4-6 years) with a parent nearby",
+  "minutes": 5,
+  "entry": "index.html",
+  "viewport": { "width": 1280, "height": 720 },
+  "version": "0.1.0",
+  "onboarding": {
+    "firstAction": "#btn-start"
+  },
+  "play": {
+    "mode": "open",
+    "steps": [
+      { "click": "#btn-start", "expect": "点一张卡片，看看是什么？" },
+      { "click": ".card[data-index=\"0\"]", "expect": "再点一张卡片，找它的好朋友！" }
+    ]
+  },
+  "firstlook": "A storybook sky over Eagle City: four eagle nests (鹰宝宝, 鹰哥哥, 鹰妈妈, 鹰爸爸) in a row and a 4×4 wooden board of face-down cards, with big rules panel and a 开始 button.",
+  "accessibility": {
+    "voice": "pre-generated zh-CN voice clips (voice/*.mp3, made with edge-tts) read every card name, hint and result; all sounds can be muted with the HUD sound button; HUD fullscreen button toggles document fullscreen",
+    "touch": "cards are large (min 96px) with generous hit areas; no timers or reading-dependent steps"
+  }
+}

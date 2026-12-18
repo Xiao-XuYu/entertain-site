@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "sessionMinutes": 5,
+  "beats": [
+    {
+      "id": "first-pair",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": ["K1", "K2"],
+      "newConcepts": [
+        "点卡片翻开",
+        "一边水果、一边鹰蛋 = 一对好朋友",
+        "水果飞进窝里喂老鹰"
+      ],
+      "goal": "开局第一轮：翻到一张水果或一张蛋时听语音知道它是什么；再翻一张不同类的卡，体验配对成功、水果飞进鹰宝宝的窝。",
+      "minutes": 1
+    },
+    {
+      "id": "same-kind-retry",
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": ["K1", "K2", "K3"],
+      "newConcepts": [
+        "两边都是水果 → 换一组",
+        "两边都是蛋 → 换一组",
+        "记住翻过的位置"
+      ],
+      "goal": "翻出两张都是水果或两张都是蛋时，看到“换一组”提示、少一颗爱心、两张卡翻回去；下一轮凭记忆去找另一类的好朋友。",
+      "minutes": 2
+    },
+    {
+      "id": "feed-the-family",
+      "kind": "test",
+      "intendedDifficulty": 2,
+      "rules": ["K1", "K2", "K3", "K4"],
+      "newConcepts": [
+        "每个窝 2 颗水果",
+        "四个窝都饱啦就赢"
+      ],
+      "goal": "在 5 颗爱心内配完 8 对，把 8 颗水果依次送进鹰宝宝、鹰哥哥、鹰妈妈、鹰爸爸的窝；爱心用完也没关系，天黑啦的页面点“再来一局”。",
+      "minutes": 2
+    }
+  ]
+}

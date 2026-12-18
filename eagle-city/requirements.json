@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "frozen": false,
+  "userWords": "我就是他的名字叫做老鹰都是四个人，他们有一个有四个地方就是老鹰城的了，然后他他就老成这样，我一把你那个地方一点一点把那边的食物送给他的宝宝吃，然后输了没关系。可以下一局再来，如果你两边都是是那个水果的话就退出，如果两边都是那个老人穿的暖的话，点退出，嗯，就要一边是水果吃的，一边是一边是水果吃的，然后就一边是老鹰下的蛋。这是小朋友玩了乌鸦果园桌游之后的想法。",
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "他的名字叫做老鹰都是四个人，他们有一个有四个地方就是老鹰城的了",
+      "text": "老鹰城里有老鹰一家四口（鹰爸爸、鹰妈妈、鹰哥哥、鹰宝宝），各有一个自己的窝，一共四个窝，排成一排。",
+      "check": {
+        "kind": "visual",
+        "look": "The stage shows four eagle nests in a row labelled 鹰宝宝, 鹰哥哥, 鹰妈妈, 鹰爸爸, each with a distinct eagle and an empty 2-slot bowl."
+      }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "一点一点把那边的食物送给他的宝宝吃",
+      "text": "每配对成功一次（水果 + 鹰蛋），那颗水果就沿弧线飞进下一个还没吃饱的窝，填满一个格子；每个窝要 2 颗水果，四个窝一共 8 颗，喂满全部 8 颗就赢。",
+      "check": {
+        "kind": "play",
+        "look": "Each fruit+egg match flies one fruit into the next nest's bowl slot; a full nest shows 饱啦 and a munching animation; filling all four nests shows the win screen."
+      }
+    },
+    {
+      "id": "R3",
+      "source": "user",
+      "quote": "如果你两边都是是那个水果的话就退出，如果两边都是那个老人穿的暖的话，点退出",
+      "text": "翻出的两张卡两边都是水果，或者两边都是蛋，算配对失败：提示“两边都是水果，换一组！”或“两边都是蛋，换一组！”，两张卡翻回去，并且少一颗爱心。",
+      "check": {
+        "kind": "play",
+        "look": "Two fruits or two eggs show the corresponding 换一组 hint, shake both cards, lose one heart, and flip both back face-down."
+      }
+    },
+    {
+      "id": "R4",
+      "source": "user",
+      "quote": "就要一边是水果吃的，然后就一边是老鹰下的蛋",
+      "text": "卡池有 16 张卡：8 张水果卡（苹果、梨、桃子、橘子、草莓、葡萄、西瓜、香蕉）和 8 张鹰蛋卡。一边水果、一边鹰蛋就是一对好朋友，配对成功。",
+      "check": {
+        "kind": "play",
+        "look": "The 4×4 board holds 16 cards: 8 fruits and 8 eagle eggs in random positions; fruit+egg pairs are accepted, same-kind pairs are rejected."
+      }
+    },
+    {
+      "id": "R5",
+      "source": "user",
+      "quote": "输了没关系。可以下一局再来",
+      "text": "一共 5 颗爱心。爱心用完时出现温柔的天黑结算页“天黑啦，下次再来”，不责备、不吓人，大按钮“再来一局”立即重新洗牌开始新一局；赢的页面也有“再玩一局”。",
+      "check": {
+        "kind": "play",
+        "look": "At 0 hearts a gentle night-time overlay appears with 再来一局 which resets hearts, board, and nests; the win overlay offers 再玩一局."
+      }
+    },
+    {
+      "id": "R6",
+      "source": "domain",
+      "quote": "小朋友玩了乌鸦果园桌游之后的想法",
+      "text": "面向幼儿园小朋友：全图卡面、有中文语音朗读卡片名称与提示、用图片和一句话提示当下该做什么，没有计时和阅读门槛。",
+      "check": {
+        "kind": "visual",
+        "look": "All cards use picture faces (emoji-style SVG fruit and egg-in-nest emblem), every hint is a short spoken Chinese sentence, and no timer is visible."
+      }
+    }
+  ]
+}

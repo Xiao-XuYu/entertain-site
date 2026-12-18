@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>老鹰城喂宝宝</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fff3d6'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%A5%9A%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+<div id="app">
+  <div class="sky" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="hills"></div>
+  </div>
+
+  <header class="hud">
+    <div class="logo">
+      <span class="logo-eagle" id="logo-eagle"></span>
+      <span class="logo-text">老鹰城喂宝宝</span>
+    </div>
+    <div class="hearts" id="hearts" aria-label="剩余机会"></div>
+    <div class="hud-btns">
+      <button class="hud-btn" id="btn-sound" type="button" aria-label="声音开关" title="声音开关">🔊</button>
+      <button class="hud-btn" id="btn-restart" type="button" aria-label="重新开始" title="重新开始">🔄</button>
+      <button class="hud-btn" id="btn-fullscreen" type="button" aria-label="全屏" title="全屏">⛶</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="nests" id="nests" aria-label="老鹰一家四口"></section>
+
+    <div class="hint-wrap">
+      <div class="hint" id="hint" aria-live="polite">点一张卡片，开始喂宝宝吧！</div>
+    </div>
+
+    <section class="board-frame">
+      <div class="board" id="board" aria-label="卡片"></div>
+    </section>
+  </main>
+
+  <div class="overlay show" id="start-overlay">
+    <div class="panel">
+      <div class="panel-eagles" id="panel-eagles"></div>
+      <h1 class="title">老鹰城喂宝宝</h1>
+      <p class="subtitle">老鹰一家四口住在四个窝里，<br>快来把水果一点一点送给宝宝吃吧！</p>
+      <ul class="rules">
+        <li><span class="rule-ico">🍎+🥚</span>一边水果、一边鹰蛋 → 喂宝宝一口！</li>
+        <li><span class="rule-ico">🍎+🍎</span>两边都是水果 → 换一组</li>
+        <li><span class="rule-ico">🥚+🥚</span>两边都是鹰蛋 → 换一组</li>
+      </ul>
+      <button class="big-btn" id="btn-start" type="button">开始玩！</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="win-overlay">
+    <div class="panel win-panel">
+      <div class="panel-eagles" id="win-eagles"></div>
+      <h1 class="title">全部喂饱啦！</h1>
+      <p class="subtitle">老鹰一家四口吃得饱饱的，<br>谢谢你，小饲养员！</p>
+      <div class="stars-row" id="win-stars"></div>
+      <button class="big-btn" id="btn-again" type="button">再玩一局</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="lose-overlay">
+    <div class="panel lose-panel">
+      <div class="panel-eagles" id="lose-eagles"></div>
+      <h1 class="title">天黑啦，下次再来！</h1>
+      <p class="subtitle">小老鹰困了，要回窝睡觉了。<br>输了没关系，我们下一局再来！</p>
+      <button class="big-btn" id="btn-retry" type="button">再来一局</button>
+    </div>
+  </div>
+
+  <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+</div>
+<script src="scripts/main.js"></script>
+</body>
+</html>

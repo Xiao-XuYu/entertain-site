@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "goal": "翻牌记忆与分类配对：认出哪张是吃的（水果）、哪张是老鹰下的蛋，每次翻一张水果和一张蛋配成一对，把水果喂给老鹰城里的四只老鹰，喂饱一家四口。",
+  "player": "4-6 岁幼儿园小朋友，刚开始玩桌游（玩过乌鸦果园），识字不多，靠看图、听语音和大人少量提示就能玩。",
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "concept",
+      "statement": "水果是吃的食物，鹰蛋是蛋，不是水果。苹果、梨、桃子、橘子、草莓、葡萄、西瓜、香蕉都是水果；蛋可以用来孵小鹰，不是水果。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "本游戏的两类卡只有水果和鹰蛋；其他食物（面包、肉）不出现。",
+      "misconception": "把蛋也当成吃的食物，觉得两个吃的就能配对。",
+      "misconceptionSource": "幼儿常见的“能吃的东西是一类”泛化。",
+      "mechanic": "16 张卡 = 8 水果 + 8 鹰蛋；只有种类不同的两张（水果 + 鹰蛋）才配对成功。",
+      "verification": "水果 + 水果 或 蛋 + 蛋 都判失败并提示“换一组”，爱心 -1。"
+    },
+    {
+      "id": "K2",
+      "kind": "skill",
+      "statement": "配对要找“一边水果、一边鹰蛋”：一张吃的、一张蛋，才是一对好朋友。",
+      "source": "user",
+      "boundary": "exact",
+      "boundaryNote": "不要求水果种类相同；任意水果 + 任意鹰蛋都算一对。",
+      "misconception": "以为要翻出两张一模一样的水果才配对。",
+      "misconceptionSource": "受常见“找相同”记忆游戏影响。",
+      "mechanic": "配对判定只看两张卡的类别（fruit / egg）是否不同，不看具体水果。",
+      "verification": "任意水果卡 + 任意鹰蛋卡 的 8×8 组合全部判成功。"
+    },
+    {
+      "id": "K3",
+      "kind": "skill",
+      "statement": "记住翻开过的卡片位置，下次直接找它的“好朋友”。",
+      "source": "genre",
+      "boundary": "exact",
+      "boundaryNote": "翻错后卡片会翻回去，靠记忆再找。",
+      "misconception": "随便乱点，不记位置。",
+      "misconceptionSource": "低龄儿童的工作记忆还在发展。",
+      "mechanic": "卡片翻开停留片刻后翻回去；配对的卡片保留正面并飘走。",
+      "verification": "配对的卡从棋盘消失，未配对的卡 1.2 秒后翻回背面。"
+    },
+    {
+      "id": "K4",
+      "kind": "concept",
+      "statement": "数一数：每个窝要 2 颗水果，4 个窝一共 8 颗水果，正好对应 8 个水果 + 8 个鹰蛋的 8 对。",
+      "source": "domain",
+      "boundary": "approx",
+      "boundaryNote": "小朋友只需直观看到每个窝两格、满了变“饱啦”，不要求会算 4×2。",
+      "misconception": "以为要给一个窝堆很多水果。",
+      "misconceptionSource": "幼儿对“平均分配”直觉较弱。",
+      "mechanic": "水果按顺序飞进下一个没满的窝，填满 2 格该窝就“饱啦”。",
+      "verification": "delivered 从 0 到 8；nestFilled 每个窝到 2 置满；8 对全部配完触发胜利。"
+    }
+  ]
+}
