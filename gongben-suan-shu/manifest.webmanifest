@@ -1,0 +1,26 @@
+{
+  "name": "宫本算数教室 · 变聪明益智谜题大全",
+  "short_name": "宫本算数教室",
+  "description": "给幼儿园小朋友玩的变聪明益智谜题大全：数一数、找规律、比多少、算一算、找不同、找一样。全程中文语音读题，答错没关系，没有倒计时，轻松玩中学。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#bfe6ff",
+  "theme_color": "#7c9cf5",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
