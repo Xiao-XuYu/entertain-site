@@ -180,7 +180,7 @@
         games.forEach(function (g, i) {
           var a = document.createElement('a');
           a.className = 'card';
-          a.href = g.dir + '/index.html';
+          a.href = g.url || (g.dir + '/index.html');
           a.style.setProperty('--c', g.color || '#ffb84d');
           a.style.animationDelay = Math.min(i * 45, 400) + 'ms';
 

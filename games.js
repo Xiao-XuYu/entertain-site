@@ -1,5 +1,5 @@
 window.GAMES = [
-  {"dir":"dou-shou-qi","title":"森林斗兽棋","desc":"动物棋大对决，象狮虎豹谁最强","color":"#2e9e6b","icon":"assets/nav/icons/dou-shou-qi.svg"},
+  {"dir":"mu-pan-mi-gong","title":"木盘迷宫","desc":"倾斜木盘，让小球滚过迷宫抵达终点","color":"#b07a3f","icon":"assets/nav/icons/mu-pan-mi-gong.svg","url":"https://blog.silencestar.com/posts/tilt-labyrinth/play/"},
   {"dir":"eagle-city","title":"老鹰城喂宝宝","desc":"老鹰叼来水果，喂饱城里的小宝宝","color":"#f08a24","icon":"assets/nav/icons/eagle-city.svg"},
   {"dir":"gold-miner","title":"黄金矿工","desc":"甩出钩子，抓取金块和钻石","color":"#d99a1e","icon":"assets/nav/icons/gold-miner.svg"},
   {"dir":"gongben-suan-shu","title":"宫本算数教室","desc":"数一数、找规律、比大小，趣味算术启蒙","color":"#4a7fe0","icon":"assets/nav/icons/gongben-suan-shu.svg"},
