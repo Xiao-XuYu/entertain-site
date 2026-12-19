@@ -1,4 +1,4 @@
-const CACHE = "gongben-math-v4";
+const CACHE = "gongben-math-v5";
 
 const VOICE_KEYS = [
   "home_welcome", "rule_1", "rule_2", "rule_3", "rule_4",
@@ -7,7 +7,8 @@ const VOICE_KEYS = [
   "q_count", "q_pattern", "q_compare", "q_add", "q_sub", "q_odd", "q_match",
   "q_shape_circle", "q_shape_triangle", "q_shape_square", "q_shape_star", "q_shape_heart", "q_shape_diamond",
   "q_big", "q_small", "q_make", "q_pos_up", "q_pos_down", "q_pos_left", "q_pos_right",
-  "q_seq", "q_rank_1", "q_rank_2", "q_rank_3", "q_rank_4",
+  "q_seq", "q_rank_fruit_1", "q_rank_fruit_2", "q_rank_fruit_3", "q_rank_fruit_4",
+  "q_rank_animal_1", "q_rank_animal_2", "q_rank_animal_3", "q_rank_animal_4",
   "praise_1", "praise_2", "praise_3", "wrong_1", "wrong_2", "round_done",
 ];
 

@@ -39,7 +39,8 @@
     'q_count', 'q_pattern', 'q_compare', 'q_add', 'q_sub', 'q_odd', 'q_match',
     'q_shape_circle', 'q_shape_triangle', 'q_shape_square', 'q_shape_star', 'q_shape_heart', 'q_shape_diamond',
     'q_big', 'q_small', 'q_make', 'q_pos_up', 'q_pos_down', 'q_pos_left', 'q_pos_right',
-    'q_seq', 'q_rank_1', 'q_rank_2', 'q_rank_3', 'q_rank_4',
+    'q_seq', 'q_rank_fruit_1', 'q_rank_fruit_2', 'q_rank_fruit_3', 'q_rank_fruit_4',
+    'q_rank_animal_1', 'q_rank_animal_2', 'q_rank_animal_3', 'q_rank_animal_4',
     'praise_1', 'praise_2', 'praise_3', 'wrong_1', 'wrong_2', 'round_done',
   ];
 
@@ -47,6 +48,14 @@
     { e: '🍎', n: '苹果' }, { e: '🍌', n: '香蕉' }, { e: '🍓', n: '草莓' }, { e: '🍇', n: '葡萄' },
     { e: '🐤', n: '小鸡' }, { e: '🐟', n: '小鱼' }, { e: '⭐', n: '星星' }, { e: '🌸', n: '小花' },
     { e: '🍬', n: '糖果' }, { e: '🐞', n: '瓢虫' }, { e: '🍪', n: '饼干' }, { e: '🎈', n: '气球' },
+  ];
+  const RANK_CATS = [
+    { key: 'fruit', label: '水果', items: [
+      { e: '🍎', n: '苹果' }, { e: '🍌', n: '香蕉' }, { e: '🍓', n: '草莓' }, { e: '🍇', n: '葡萄' },
+    ] },
+    { key: 'animal', label: '小动物', items: [
+      { e: '🐶', n: '小狗' }, { e: '🐱', n: '小猫' }, { e: '🐰', n: '小兔' }, { e: '🐼', n: '熊猫' },
+    ] },
   ];
   const PATTERN_POOL = ['🍎', '🍌', '⭐', '🔵', '🔺', '🐤', '🌸', '🍇', '🐟', '🍓', '💛', '🟢'];
   const ODD_SETS = [
@@ -505,16 +514,19 @@
   }
 
   function qRank() {
-    const pool = shuffle(COUNT_ITEMS.filter((i) => i.e !== '⭐')).slice(0, 4);
+    const cat = pick(RANK_CATS);
+    const targets = shuffle(cat.items).slice();
+    const others = COUNT_ITEMS.filter((i) => i.e !== '⭐' && !targets.some((t) => t.e === i.e));
+    const row = shuffle([...targets, pick(others)]);
     const k = randInt(1, 4);
-    const answer = pool[k - 1];
-    const cells = pool.map((it) => `<div class="seq-cell"><span>${it.e}</span></div>`).join('');
+    const answer = row.filter((it) => it.e !== '⭐' && targets.some((t) => t.e === it.e))[k - 1];
+    const cells = row.map((it) => `<div class="seq-cell"><span>${it.e}</span></div>`).join('');
     return {
-      prompt: `从左边数，第 ${k} 个是谁？`,
-      voice: `q_rank_${k}`,
+      prompt: `从左边数，第 ${k} 个${cat.label}是谁？`,
+      voice: `q_rank_${cat.key}_${k}`,
       visual: `<div class="rank-row"><span class="rank-flag" aria-hidden="true">🚩</span>${cells}</div>`,
       answersClass: 'grid4 emoji',
-      options: shuffle(pool).map((it) => ({
+      options: shuffle(targets).map((it) => ({
         html: `<span>${it.e}</span>`,
         correct: it === answer,
         aria: it.n,
