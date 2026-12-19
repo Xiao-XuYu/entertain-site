@@ -7,5 +7,6 @@ window.GAMES = [
   {"dir":"maze","title":"小公主迷宫","desc":"画出路线，帮小公主找回皇冠","color":"#9b5de5","icon":"assets/nav/icons/maze.svg"},
   {"dir":"wu-ya-guo-yuan","title":"乌鸦果园","desc":"合作摘水果，赶在乌鸦进园之前","color":"#2f6fb0","icon":"assets/nav/icons/wu-ya-guo-yuan.svg"},
   {"dir":"zhi-zhu-ka-pai","title":"小蜘蛛接龙","desc":"儿童版蜘蛛纸牌，整理同色牌列","color":"#0e8f8f","icon":"assets/nav/icons/zhi-zhu-ka-pai.svg"},
-  {"dir":"fei-xing-qi","title":"小飞机飞行棋","desc":"1 到 4 人一起玩，点大骰子，让四架小飞机全部到家","color":"#2e9e6b","icon":"fei-xing-qi/icons/icon-192.png"}
+  {"dir":"fei-xing-qi","title":"小飞机飞行棋","desc":"1 到 4 人一起玩，点大骰子，让四架小飞机全部到家","color":"#2e9e6b","icon":"fei-xing-qi/icons/icon-192.png"},
+  {"dir":"tui-xiang-zi","title":"小熊推箱子","desc":"幼儿园小朋友玩的推箱子游戏，点一点、推一推，把礼物箱推到星星垫上","color":"#c8443c","icon":"tui-xiang-zi/icons/icon-192.png"}
 ];
