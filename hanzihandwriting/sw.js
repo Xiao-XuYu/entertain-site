@@ -1,4 +1,4 @@
-const CACHE = "hanzi-handwriting-v1";
+const CACHE = "hanzi-handwriting-v2";
 // 仅缓存自身 HTML / 图标 / manifest；第三方 CDN 资源走网络（更新备差）
 const ASSETS = [
   "./",
