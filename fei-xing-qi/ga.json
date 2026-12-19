@@ -1,0 +1,56 @@
+{
+  "id": "fei-xing-qi",
+  "title": "小飞机飞行棋",
+  "entry": "index.html",
+  "version": "1.0.0",
+  "i18n": { "locale": "zh-CN", "name": "小飞机飞行棋" },
+  "play": {
+    "mode": "finite",
+    "steps": [
+      { "click": "#btn-start", "expect": "#game 可见，红队回合，骰子可点" },
+      { "click": "#dice", "expect": "骰子滚动后停在点数，并提示可动的小飞机或自动换人" },
+      { "click": ".plane.legal", "expect": "小飞机飞到目标格，轮到下一位或再掷一次" },
+      { "click": "#btn-rules", "expect": "打开怎么玩弹窗，可点每条规则听语音" },
+      { "click": "#btn-rules-close", "expect": "关闭规则弹窗返回棋盘" }
+    ]
+  },
+  "catalogue": {
+    "setting": "天空棋盘",
+    "era": "现代",
+    "coreVerb": "掷骰子、起飞、飞行、回家",
+    "layout": "15x15 十字跑道棋盘 + 右侧控制面板",
+    "paletteFamily": "明亮糖果色"
+  },
+  "look": {
+    "art": "扁平卡通矢量",
+    "mood": "明快友好",
+    "props": ["四色小飞机", "四色停机坪", "大骰子", "金色星星"]
+  },
+  "viewport": { "orientation": "any", "minWidth": 768, "minHeight": 600 },
+  "genre": "board",
+  "domain": "kids-classic",
+  "knowledgeGoal": "认识颜色与轮次，练习数数与 1-6 点数，体验轮流与规则",
+  "tagline": "掷骰子，让小飞机起飞回家！",
+  "minutes": 10,
+  "claims": [
+    "1 到 4 人同屏游玩，可点击席位切换“我来玩 / 小电脑 / 不参加”",
+    "掷到 6 才能起飞，掷到 6 可以再掷一次",
+    "落在同颜色格向前跳 4 格，撞到对手小飞机送它回停机坪",
+    "全程中文语音提示与音效，无浏览器 TTS",
+    "支持全屏、离线 PWA、自动保存进度"
+  ],
+  "license": { "code": "MIT", "file": "README.md" },
+  "onboarding": {
+    "firstAction": "点击“开始飞行”，右上角“怎么玩”可听规则",
+    "coachMarks": ["点一下大骰子", "点一闪一闪的小飞机"]
+  },
+  "firstplay": {
+    "setup": "首页四个席位卡片点击切换角色，至少留一位“我来玩”",
+    "loop": "掷骰 → 选飞机（或自动）→ 飞行/跳跃/撞机 → 换人",
+    "goal": "四架小飞机全部安全到家即获胜"
+  },
+  "accessibility": {
+    "voice": "预生成中文语音逐句提示 + WebAudio 音效，可一键静音",
+    "touch": "大按钮、大骰子、大飞机热点，适配平板横竖屏"
+  }
+}

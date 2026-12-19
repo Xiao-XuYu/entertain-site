@@ -1,15 +1,15 @@
 #!/bin/sh
-# 扫描仓库里的游戏目录，重新生成导航页数据 games.js
+# 扫描仓库里的游戏目录，重新生成导航页数据 games.js，并提交推送到线上
 # 用法：
-#   sh update-nav.sh                 更新脚本所在仓库
-#   sh update-nav.sh /path/to/repo   更新指定仓库
-#   sh update-nav.sh --repo /path/to/repo
-#   sh update-nav.sh --push          更新后提交并推送到远程（默认不提交）
+#   sh update-kid-games-nav.sh                 更新脚本所在仓库并推送到线上
+#   sh update-kid-games-nav.sh /path/to/repo   更新指定仓库并推送
+#   sh update-kid-games-nav.sh --repo /path/to/repo
+#   sh update-kid-games-nav.sh --no-push       只更新 games.js，不提交推送
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 REPO="$SCRIPT_DIR"
-PUSH=0
+PUSH=1
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -18,8 +18,9 @@ while [ $# -gt 0 ]; do
       REPO="$2"; shift 2 ;;
     --repo=*) REPO="${1#--repo=}"; shift ;;
     --push) PUSH=1; shift ;;
+    --no-push) PUSH=0; shift ;;
     -h|--help)
-      sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'
       exit 0 ;;
     -*) echo "未知参数: $1" >&2; exit 1 ;;
     *) REPO="$1"; shift ;;
@@ -151,7 +152,8 @@ echo "已更新 $REPO/games.js（共 $count 个游戏）"
 if [ "$PUSH" -eq 1 ]; then
   if [ -d .git ]; then
     git add games.js index.html nav-meta.conf "$ICON_DIR"
-    [ -f update-nav.sh ] && git add update-nav.sh
+    [ -f update-kid-games-nav.sh ] && git add update-kid-games-nav.sh
+    [ -f update-nav.sh ] && git add -A -- update-nav.sh
     if git diff --cached --quiet; then
       echo "没有需要提交的改动"
     else

@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "做幼儿园小朋友玩的飞行棋游戏，用平板玩，支持1到4人玩，使用skill：D:\\files\\ai\\sites\\zhua-lao-yin\\.ref\\Game-Anything，不用浏览器tts，要支持发布到线上，暂不发布，要支持pwa。",
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "做幼儿园小朋友玩的飞行棋游戏",
+      "text": "经典飞行棋玩法，规则简化、节奏友好：掷 6 起飞、同色格跳 4 格、撞机回停机坪、四机到家获胜，全程中文语音引导。",
+      "check": { "kind": "play", "expect": "掷 6 起飞、跳跃、撞机、到家、胜利流程均可用规范化骰子复现" }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "用平板玩",
+      "text": "大触控目标、横竖屏自适应、无页面滚动，支持一键全屏。",
+      "check": { "kind": "visual", "viewport": "1024x768 与 768x1024 均无滚动且棋盘完整可见" }
+    },
+    {
+      "id": "R3",
+      "source": "user",
+      "quote": "支持1到4人玩",
+      "text": "首页四个席位可循环切换“我来玩 / 小电脑 / 不参加”，支持 1~4 人（至少一位真人），小电脑自动掷骰与选子。",
+      "check": { "kind": "state", "expect": "任意合法席位组合可开局，不参加的颜色变灰且不轮转" }
+    },
+    {
+      "id": "R4",
+      "source": "user",
+      "quote": "使用skill：Game-Anything",
+      "text": "提供 ga.json、requirements.json、design/knowledge.json、design/levels.json，声明 play.steps 与知识目标。",
+      "check": { "kind": "state", "expect": "ga.json 的 play.steps 可执行，requirements 全覆盖" }
+    },
+    {
+      "id": "R5",
+      "source": "user",
+      "quote": "不用浏览器tts",
+      "text": "禁止使用 speechSynthesis；语音全部来自预生成 mp3（voice/ 共 27 条），音效由 WebAudio 合成。",
+      "check": { "kind": "state", "expect": "源码无 speechSynthesis，语音文件全部 200 可加载" }
+    },
+    {
+      "id": "R6",
+      "source": "user",
+      "quote": "要支持发布到线上，暂不发布",
+      "text": "纯静态站点，入口为 index.html，提供 deploy.sh 但本次不执行部署，也不自动提交 git。",
+      "check": { "kind": "state", "expect": "deploy.sh 存在可执行，线上目录未被写入" }
+    },
+    {
+      "id": "R7",
+      "source": "user",
+      "quote": "要支持pwa",
+      "text": "manifest.webmanifest、sw.js、192/512 图标齐备，Service Worker 预缓存全部静态资源与语音，可安装、可离线。",
+      "check": { "kind": "state", "expect": "manifest 字段完整、sw 注册成功、ASSETS 全部 200" }
+    },
+    {
+      "id": "R8",
+      "source": "skill",
+      "quote": "onboarding & accessibility",
+      "text": "首屏有怎么玩弹窗（四条规则逐条可听）、声音开关持久化、回合文字提示与得分/进度展示。",
+      "check": { "kind": "play", "expect": "规则弹窗可开关，静音状态刷新后保持" }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "id": "L1",
+      "name": "自己玩（1人 + 3小电脑）",
+      "setup": ["human", "ai", "ai", "ai"],
+      "goal": "单人模式：红队小朋友对抗三只小电脑，熟悉掷骰、起飞与跳跃。",
+      "minutes": 8
+    },
+    {
+      "id": "L2",
+      "name": "亲子双人（2人）",
+      "setup": ["human", "human", "off", "off"],
+      "goal": "两人同屏轮流，轮流等待与认颜色、数格子。",
+      "minutes": 10
+    },
+    {
+      "id": "L3",
+      "name": "双人加电脑（2人 + 2小电脑）",
+      "setup": ["human", "human", "ai", "ai"],
+      "goal": "四人同台，体验撞机与竞争。",
+      "minutes": 12
+    },
+    {
+      "id": "L4",
+      "name": "四人派对（4人同屏）",
+      "setup": ["human", "human", "human", "human"],
+      "goal": "最多四人一起玩，完整飞行棋规则，直到有队伍四机到家。",
+      "minutes": 15
+    },
+    {
+      "id": "L5",
+      "name": "三人局（2人 + 1小电脑）",
+      "setup": ["human", "ai", "human", "off"],
+      "goal": "三人同台，蓝队不参加，体验不同颜色轮流出场。",
+      "minutes": 12
+    }
+  ]
+}

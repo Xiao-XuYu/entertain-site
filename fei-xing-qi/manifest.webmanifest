@@ -1,0 +1,26 @@
+{
+  "name": "小飞机飞行棋 · 儿童版",
+  "short_name": "飞行棋",
+  "description": "给小朋友玩的飞行棋：点大骰子，掷到六小飞机起飞，同色格子跳四格，四架小飞机最先全部到家就赢啦。支持 1 到 4 人一起玩，全程中文语音陪玩。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#8ed6ff",
+  "theme_color": "#4aa8ff",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

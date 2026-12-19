@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>小飞机飞行棋</title>
+<meta name="description" content="给小朋友玩的飞行棋：1 到 4 人一起玩，点大骰子，让四架小飞机全部到家。">
+<meta name="theme-color" content="#4aa8ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="飞行棋">
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 首页 -->
+  <section id="home" class="screen home">
+    <div class="home-sky-deco" aria-hidden="true">
+      <span class="cloud c1"></span>
+      <span class="cloud c2"></span>
+      <span class="cloud c3"></span>
+    </div>
+    <div class="home-head">
+      <h1 class="logo">
+        <svg class="logo-plane" viewBox="-24 -24 48 48" aria-hidden="true">
+          <path d="M0-20c3 0 5 4 5 10v6l14 10v5L5 6v7l6 5v3L0 16l-11 5v-3l6-5v-7l-14 5v-5l14-10v-6c0-6 2-10 5-10z" fill="#ffd23f" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <span>小飞机飞行棋</span>
+      </h1>
+      <p class="tagline">1 到 4 个小朋友一起玩 · 看谁的小飞机先全部到家</p>
+    </div>
+
+    <div class="setup-box">
+      <p class="setup-tip">点一下卡片，选谁来当小飞行员</p>
+      <div id="seat-row" class="seat-row"></div>
+      <p id="setup-hint" class="setup-hint"></p>
+    </div>
+
+    <div class="home-actions">
+      <button id="btn-start" class="btn btn-big btn-go" data-ga-action="start">开始飞行</button>
+      <button id="btn-resume" class="btn btn-big btn-alt" hidden>继续上次</button>
+      <div class="home-mini">
+        <button id="btn-rules-home" class="btn btn-mini">怎么玩</button>
+        <button id="btn-sound-home" class="btn btn-mini">声音：开</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 游戏 -->
+  <section id="game" class="screen game hidden">
+    <header class="hud">
+      <button id="btn-home" class="btn btn-hud">首页</button>
+      <div id="turn-chip" class="turn-chip"><span class="turn-dot"></span><span id="turn-text">红队</span></div>
+      <div class="hud-right">
+        <button id="btn-rules" class="btn btn-hud">规则</button>
+        <button id="btn-restart" class="btn btn-hud">重来</button>
+        <button id="btn-sound" class="btn btn-hud">声音：开</button>
+        <button id="btn-full" class="btn btn-hud">全屏</button>
+      </div>
+    </header>
+    <main class="play-area">
+      <div class="board-wrap">
+        <svg id="board" viewBox="0 0 1000 1000" role="img" aria-label="飞行棋盘"></svg>
+      </div>
+      <aside class="panel">
+        <div id="players" class="players"></div>
+        <div id="bubble" class="bubble" role="status" aria-live="polite">准备起飞！</div>
+        <div class="dice-zone">
+          <button id="dice" class="dice idle" data-face="0" aria-label="掷骰子">
+            <span class="pips" id="dice-pips"></span>
+          </button>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- 规则 -->
+  <div id="modal-rules" class="modal hidden" role="dialog" aria-modal="true" aria-label="怎么玩">
+    <div class="modal-card rules-card">
+      <h2 class="modal-title">怎么玩</h2>
+      <div class="rule-list">
+        <button class="rule-row" data-voice="rule_1" style="--c:#ff5a6e">
+          <span class="rule-num">1</span>
+          <span class="rule-text">每人有四架小飞机，停在自己的停机坪里。掷到 <b>6</b>，小飞机才能起飞，还能再掷一次！</span>
+          <span class="rule-play">听</span>
+        </button>
+        <button class="rule-row" data-voice="rule_2" style="--c:#34c77b">
+          <span class="rule-num">2</span>
+          <span class="rule-text">点一下大骰子，掷出几点，小飞机就往前飞几格。</span>
+          <span class="rule-play">听</span>
+        </button>
+        <button class="rule-row" data-voice="rule_3" style="--c:#ffb82e">
+          <span class="rule-num">3</span>
+          <span class="rule-text">飞到和自己颜色一样的格子上，小飞机还能向前跳 <b>4</b> 格！</span>
+          <span class="rule-play">听</span>
+        </button>
+        <button class="rule-row" data-voice="rule_4" style="--c:#4aa8ff">
+          <span class="rule-num">4</span>
+          <span class="rule-text">落在别人的小飞机上，那架小飞机就要回停机坪。四架小飞机最先全部到家，就赢啦！</span>
+          <span class="rule-play">听</span>
+        </button>
+      </div>
+      <button id="btn-rules-close" class="btn btn-big btn-go">知道啦</button>
+    </div>
+  </div>
+
+  <!-- 胜利 -->
+  <div id="modal-win" class="modal hidden" role="dialog" aria-modal="true" aria-label="胜利">
+    <div class="modal-card win-card">
+      <div id="confetti" class="confetti" aria-hidden="true"></div>
+      <div id="win-badge" class="win-badge"></div>
+      <h2 id="win-title" class="modal-title">红队赢啦！</h2>
+      <p id="win-sub" class="win-sub">四架小飞机都回家啦，太棒了！</p>
+      <div class="win-actions">
+        <button id="btn-again" class="btn btn-big btn-go">再玩一次</button>
+        <button id="btn-win-home" class="btn btn-big btn-alt">回首页</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 确认 -->
+  <div id="modal-confirm" class="modal hidden" role="dialog" aria-modal="true" aria-label="确认">
+    <div class="modal-card confirm-card">
+      <h2 id="confirm-text" class="modal-title">要重新开始这一局吗？</h2>
+      <div class="confirm-actions">
+        <button id="btn-cancel" class="btn btn-big btn-alt">取消</button>
+        <button id="btn-ok" class="btn btn-big btn-go">重新开始</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="scripts/game.js"></script>
+<script src="scripts/sw-register.js"></script>
+</body>
+</html>
