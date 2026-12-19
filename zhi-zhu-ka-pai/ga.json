@@ -1,0 +1,33 @@
+{
+  "id": "zhi-zhu-ka-pai",
+  "license": { "code": "MIT" },
+  "title": "小蜘蛛接龙",
+  "subtitle": "Spider Solitaire for Kids",
+  "pipeline": 2,
+  "tagline": "帮小蜘蛛把牌从大到小排成一列：先点一张牌，再点要放的位置；同花色的牌连成一整列，小蜘蛛就把整列收进网里！",
+  "domain": "Spider solitaire (蜘蛛纸牌接龙): descending runs, same-suit run moves, row dealing, complete-run collection, undo and hints.",
+  "knowledgeGoal": "认识数字 1~10（进阶认识 A~K）和大小顺序；理解“放在比它大一点的牌上”以及“同花色连在一起的牌才能一起搬”；练习观察、计划和从错误中重试。",
+  "genre": "kids single-player card puzzle",
+  "playerModes": ["single"],
+  "audience": "preschool and early primary children (4-8 years) playing on a tablet with an adult nearby",
+  "minutes": 6,
+  "entry": "index.html",
+  "viewport": { "width": 1024, "height": 768 },
+  "version": "0.1.0",
+  "onboarding": {
+    "firstAction": "#startMini"
+  },
+  "play": {
+    "mode": "open",
+    "steps": [
+      { "click": "#startMini", "expect": "点一张牌，再点要放的地方" },
+      { "click": ".col[data-col=\"0\"] .card.up:last-child", "expect": "选好啦，再点一下要放的位置吧" },
+      { "click": ".col[data-col=\"0\"] .card.sel", "expect": "点一张牌，再点要放的地方" }
+    ]
+  },
+  "firstlook": "A pastel pink-and-blue home card with a smiling purple spider mascot, three big difficulty cards (小蜘蛛 / 中蜘蛛 / 大蜘蛛), four tappable spoken rule rows and a listen button; behind it a 10-column solitaire table with purple spider-web card backs, a mascot speech bubble, a top HUD (首页 / 撤销 / 提示 / 规则 / 新牌 / 声音 / 全屏), web-slot progress badges and a big pink 发牌 button.",
+  "accessibility": {
+    "voice": "23 pre-generated zh-CN child-friendly voice clips (voice/*.mp3, edge-tts zh-CN-XiaoyiNeural) explain the rules, confirm selection, explain invalid moves and dealing, announce collections, win and stuck; tapping any rule row speaks it; all voice and WebAudio SFX can be muted with one button (persisted in localStorage)",
+    "touch": "tap-tap interaction (tap a card, then tap a column), cards are big (ten columns fill the tablet width), every HUD button and the 发牌 button are at least 44px tall, landscape and portrait tablet layouts fit without page scroll, no timers and no losing"
+  }
+}

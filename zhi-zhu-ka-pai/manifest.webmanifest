@@ -1,0 +1,26 @@
+{
+  "name": "小蜘蛛接龙 · 儿童版",
+  "short_name": "小蜘蛛接龙",
+  "description": "给小朋友玩的蜘蛛卡牌接龙：把牌从大到小连成一样颜色的一列，小蜘蛛就会把它收走。大卡片、点一点就能玩、全程中文语音陪玩，没有计时也不会输。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffe9f3",
+  "theme_color": "#7c5cff",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

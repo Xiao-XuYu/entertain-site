@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "frozen": false,
+  "userWords": "做蜘蛛卡牌接龙儿童版游戏，用平板玩，使用skill：D:\\files\\ai\\sites\\zhua-lao-yin\\.ref\\Game-Anything，要支持发布到线上，暂不发布，要支持pwa",
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "做蜘蛛卡牌接龙儿童版游戏",
+      "text": "做一个给小朋友玩的蜘蛛纸牌接龙：三档难度（小蜘蛛 1 花色 1~10 · 80 张；中蜘蛛 1 花色 A~K · 104 张；大蜘蛛黑桃红桃 2 花色 · 104 张），大牌面、大按钮、中文语音，不识字也能自己玩。",
+      "check": {
+        "kind": "visual",
+        "look": "Home card shows a cute purple spider mascot and three big mode cards 小蜘蛛 / 中蜘蛛 / 大蜘蛛; the game table shows 10 columns of big card faces and spider-web card backs."
+      }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "用平板玩",
+      "text": "面向平板触控：点牌再点列的两步操作（tap-tap）、≥44px 的触控目标、横屏 1024×768 与竖屏 768×1024 都完整显示不滚动、支持全屏按钮，并支持 PWA 安装和离线游玩。",
+      "check": {
+        "kind": "play",
+        "look": "Tap-tap works via real clicks; HUD and 发牌 buttons are >= 44px; both 1024x768 and 768x1024 fit without page scroll; manifest + service worker register and assets load."
+      }
+    },
+    {
+      "id": "R3",
+      "source": "user",
+      "quote": "使用skill：D:\\files\\ai\\sites\\zhua-lao-yin\\.ref\\Game-Anything",
+      "text": "按 Game-Anything 规范提供 ga.json、requirements.json、design/knowledge.json、design/levels.json；由于 skill 的 ga CLI 缺少 node_modules 依赖，沿用前作手写对齐的纯静态布局（index.html + scripts + styles + voice + icons + sw.js）。",
+      "check": {
+        "kind": "files",
+        "look": "ga.json / requirements.json / design/knowledge.json / design/levels.json exist, are valid JSON, and match the actual UI copy and ids."
+      }
+    },
+    {
+      "id": "R4",
+      "source": "domain",
+      "quote": "蜘蛛卡牌接龙",
+      "text": "遵循标准蜘蛛纸牌规则并做儿童化：牌只能放到比它大 1 的牌上面（不限花色）或空列里；只有同花色且连续递减的明牌串才能一起搬；某列凑齐同花色从最大点数到 1 的整列会自动收走，收满 8 组获胜；发牌时每列发一张且所有列都必须有牌。",
+      "check": {
+        "kind": "play",
+        "look": "Rule engine unit-tested in E2E: canPick same-suit run, canDrop rank+1 / empty column, multi-card move flips hidden card, complete run collected automatically, deal blocked on empty column, 8 sets win."
+      }
+    },
+    {
+      "id": "R5",
+      "source": "user",
+      "quote": "儿童版",
+      "text": "小朋友不用记规则：点选后可选牌上浮、能放的位置亮绿框；拿不动或放不下会抖动并有温和的语音纠正；提示按钮高亮下一步或发牌按钮；撤销可回退每一步；没有计时、不会输，走不动时弹出弹窗提供撤销几步 / 重新开始 / 回首页；回首页自动保存进度可继续。",
+      "check": {
+        "kind": "play",
+        "look": "Selecting highlights cards and green can-drop columns; invalid tap shakes and speaks; hint highlights src/dst or pulses 发牌; undo restores state; stuck overlay appears with undo/new/home; save/resume works via 继续上次."
+      }
+    },
+    {
+      "id": "R6",
+      "source": "domain",
+      "quote": "中文语音",
+      "text": "用 edge-tts 预生成 23 条中文语音（voice/*.mp3），配合 WebAudio 小音效；首页和规则弹窗里的规则可逐条点击朗读；声音可一键静音并记住选择。",
+      "check": {
+        "kind": "play",
+        "look": "voice/ has 23 mp3 clips referenced by sw.js; rule rows are tappable and speak; sound button toggles icon and persists zzkp_sound_v1."
+      }
+    },
+    {
+      "id": "R7",
+      "source": "user",
+      "quote": "要支持发布到线上，暂不发布，要支持pwa",
+      "text": "提供 deploy.sh（robocopy 镜像到 /d/files/items/entertain-site/zhi-zhu-ka-pai 并提交推送），线上地址 https://xiao-xuyu.github.io/entertain-site/zhi-zhu-ka-pai/ ；按用户要求本次暂不执行发布。PWA manifest、192/512/180 图标、service worker 离线缓存齐全。",
+      "check": {
+        "kind": "play",
+        "look": "deploy.sh exists and is executable but not run; manifest.webmanifest, sw.js (CACHE spider-kids-v1), icons exist and register; all cached assets return 200."
+      }
+    },
+    {
+      "id": "R8",
+      "source": "user",
+      "quote": "使用skill",
+      "text": "提供 .playwright-mcp/e2e.py：通过本地 debug Chrome CDP 8222 连接 http://localhost:6177 验证首页、三档难度、规则引擎、真实点击流程、提示/撤销/卡死/胜利、声音开关、新牌确认、保存继续、规则弹窗、横竖屏布局无滚动、PWA 资源和无 console 错误。",
+      "check": {
+        "kind": "play",
+        "look": "python .playwright-mcp/e2e.py prints PASS for every check and writes screenshots e2e_home.png / e2e_game.png / e2e_portrait.png."
+      }
+    }
+  ]
+}

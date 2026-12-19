@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#7c5cff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="小蜘蛛接龙">
+<meta name="format-detection" content="telephone=no">
+<title>小蜘蛛接龙 · 儿童版</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237c5cff'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle'%3E%F0%9F%95%B7%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-icon-180.png">
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="spider" viewBox="0 0 120 120">
+    <g fill="none" stroke="#5a3fd6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M41 62 26 47 11 52"/>
+      <path d="M38 72 20 66 8 76"/>
+      <path d="M39 82 22 86 12 99"/>
+      <path d="M44 90 34 101 27 112"/>
+      <path d="M79 62 94 47 109 52"/>
+      <path d="M82 72 100 66 112 76"/>
+      <path d="M81 82 98 86 108 99"/>
+      <path d="M76 90 86 101 93 112"/>
+    </g>
+    <ellipse cx="60" cy="74" rx="28" ry="27" fill="#7c5cff"/>
+    <ellipse cx="60" cy="79" rx="15" ry="14" fill="#9d84ff"/>
+    <ellipse cx="60" cy="81" rx="5" ry="4.5" fill="#efe9ff"/>
+    <circle cx="60" cy="46" r="23" fill="#7c5cff"/>
+    <circle cx="51" cy="41" r="8.5" fill="#fff"/>
+    <circle cx="69" cy="41" r="8.5" fill="#fff"/>
+    <circle cx="52" cy="42" r="4.6" fill="#2b2350"/>
+    <circle cx="70" cy="42" r="4.6" fill="#2b2350"/>
+    <circle cx="50.4" cy="40.2" r="1.7" fill="#fff"/>
+    <circle cx="68.4" cy="40.2" r="1.7" fill="#fff"/>
+    <ellipse cx="41" cy="53" rx="5.5" ry="3.4" fill="#ff8fb8"/>
+    <ellipse cx="79" cy="53" rx="5.5" ry="3.4" fill="#ff8fb8"/>
+    <path d="M53 53 Q60 60 67 53" fill="none" stroke="#2b2350" stroke-width="3.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="web" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 5v54M5 32h54M13 13l38 38M51 13 13 51"/>
+      <path d="M32 14 50 32 32 50 14 32Z"/>
+      <circle cx="32" cy="32" r="10"/>
+    </g>
+  </symbol>
+</svg>
+
+<div id="app">
+
+  <!-- ============ 首页 ============ -->
+  <section id="homeScreen" class="screen show" aria-label="首页">
+    <div class="home-card">
+      <div class="home-head">
+        <svg class="mascot big" viewBox="0 0 120 120" aria-hidden="true"><use href="#spider"/></svg>
+        <div class="home-titles">
+          <h1>小蜘蛛接龙</h1>
+          <p class="subtitle">儿童版 · 帮小蜘蛛把牌排整齐</p>
+        </div>
+        <button id="homeSound" class="round-btn" aria-label="声音开关" title="声音"><span class="ico">🔊</span></button>
+      </div>
+
+      <div id="modeList" class="mode-list">
+        <button class="mode-card mini" id="startMini" data-mode="mini">
+          <svg class="mode-spider" viewBox="0 0 120 120" aria-hidden="true"><use href="#spider"/></svg>
+          <span class="mode-text">
+            <b>小蜘蛛</b>
+            <em>1 种花色 · 数字 1~10 · 80 张牌</em>
+            <small>推荐 · 第一次玩</small>
+          </span>
+          <span class="mode-go">开始 ▸</span>
+        </button>
+        <button class="mode-card single" id="startSingle" data-mode="single">
+          <svg class="mode-spider" viewBox="0 0 120 120" aria-hidden="true"><use href="#spider"/></svg>
+          <span class="mode-text">
+            <b>中蜘蛛</b>
+            <em>1 种花色 · 扑克 A~K · 104 张牌</em>
+            <small>进阶 · 认识扑克牌</small>
+          </span>
+          <span class="mode-go">开始 ▸</span>
+        </button>
+        <button class="mode-card double" id="startDouble" data-mode="double">
+          <svg class="mode-spider" viewBox="0 0 120 120" aria-hidden="true"><use href="#spider"/></svg>
+          <span class="mode-text">
+            <b>大蜘蛛</b>
+            <em>2 种花色 · 扑克 A~K · 104 张牌</em>
+            <small>挑战 · 黑桃和红桃</small>
+          </span>
+          <span class="mode-go">开始 ▸</span>
+        </button>
+      </div>
+
+      <button id="continueBtn" class="btn continue hidden">▶️ 继续上次的游戏</button>
+
+      <div id="homeRules" class="rules-list">
+        <div class="rule-row speakable" data-voice="rule_1"><span class="rule-emoji">🕸️</span><span>把牌从大到小排成一列，连成一样颜色，小蜘蛛就会把它收走！</span></div>
+        <div class="rule-row speakable" data-voice="rule_2"><span class="rule-emoji">👆</span><span>先点一张牌，再点另一列，就能把牌搬过去啦。</span></div>
+        <div class="rule-row speakable" data-voice="rule_3"><span class="rule-emoji">🎨</span><span>只有颜色一样、连在一起的牌，才能一起搬走。</span></div>
+        <div class="rule-row speakable" data-voice="rule_4"><span class="rule-emoji">🃏</span><span>点“发牌”，每一列多一张牌；每列都有牌时才能发牌哦。</span></div>
+      </div>
+
+      <div class="home-actions">
+        <button id="homeListen" class="btn primary">🔊 听小蜘蛛说规则</button>
+        <span class="home-note">没有计时 · 不会输 · 慢慢玩</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 牌桌 ============ -->
+  <section id="gameScreen" class="screen" aria-label="牌桌">
+    <header id="hud">
+      <button id="homeBtn" class="hud-btn" title="回首页" aria-label="回首页"><span class="ico">🏠</span><span class="lbl">首页</span></button>
+      <span id="modePill" class="mode-pill">小蜘蛛</span>
+      <span class="hud-gap"></span>
+      <button id="undoBtn" class="hud-btn" title="撤销" aria-label="撤销"><span class="ico">↩️</span><span class="lbl">撤销</span></button>
+      <button id="hintBtn" class="hud-btn" title="提示" aria-label="提示"><span class="ico">💡</span><span class="lbl">提示</span></button>
+      <button id="rulesBtn" class="hud-btn" title="规则" aria-label="规则"><span class="ico">📖</span><span class="lbl">规则</span></button>
+      <button id="newBtn" class="hud-btn" title="新牌" aria-label="新牌"><span class="ico">🔄</span><span class="lbl">新牌</span></button>
+      <button id="soundBtn" class="hud-btn" title="声音" aria-label="关闭声音"><span class="ico">🔊</span><span class="lbl">声音</span></button>
+      <button id="fullBtn" class="hud-btn" title="全屏" aria-label="全屏"><span class="ico">⛶</span><span class="lbl">全屏</span></button>
+    </header>
+
+    <div id="banner">
+      <svg class="mascot small" viewBox="0 0 120 120" aria-hidden="true"><use href="#spider"/></svg>
+      <div id="bubble" role="status">点一张牌，再点要放的地方</div>
+    </div>
+
+    <main id="boardWrap">
+      <div id="board" aria-label="牌桌"></div>
+    </main>
+
+    <footer id="tray">
+      <div class="done-wrap">
+        <span class="done-label">🕸️ 织好的网</span>
+        <div id="doneList"></div>
+      </div>
+      <button id="dealBtn" class="deal-btn" aria-label="发牌"><span class="ico">🃏</span><span>发牌</span><b id="dealCount">还剩 3 次</b></button>
+    </footer>
+  </section>
+
+  <!-- ============ 规则弹窗 ============ -->
+  <div id="rulesOverlay" class="modal" role="dialog" aria-modal="true" aria-label="游戏规则">
+    <div class="modal-card">
+      <div class="modal-head">
+        <svg class="mascot small" viewBox="0 0 120 120" aria-hidden="true"><use href="#spider"/></svg>
+        <h2>怎么玩呀？</h2>
+        <button id="rulesListen" class="round-btn" title="听规则" aria-label="听规则">🔊</button>
+      </div>
+      <div id="modalRules" class="rules-list">
+        <div class="rule-row speakable" data-voice="rule_1"><span class="rule-emoji">🕸️</span><span>把牌从大到小排成一列，连成一样颜色，小蜘蛛就会把它收走！</span></div>
+        <div class="rule-row speakable" data-voice="rule_2"><span class="rule-emoji">👆</span><span>先点一张牌，再点另一列，就能把牌搬过去啦。</span></div>
+        <div class="rule-row speakable" data-voice="rule_3"><span class="rule-emoji">🎨</span><span>只有颜色一样、连在一起的牌，才能一起搬走。</span></div>
+        <div class="rule-row speakable" data-voice="rule_4"><span class="rule-emoji">🃏</span><span>点“发牌”，每一列多一张牌；每列都有牌时才能发牌哦。</span></div>
+      </div>
+      <div class="modal-actions">
+        <button id="rulesClose" class="btn primary big">知道啦！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 胜利弹窗 ============ -->
+  <div id="winOverlay" class="modal" role="dialog" aria-modal="true" aria-label="胜利">
+    <div class="modal-card win-card">
+      <div class="win-spider"><svg class="mascot huge" viewBox="0 0 120 120" aria-hidden="true"><use href="#spider"/></svg></div>
+      <h2>太棒啦！全部排好啦！</h2>
+      <p id="winSub" class="win-sub">小蜘蛛给你鼓掌！</p>
+      <div class="modal-actions">
+        <button id="winAgain" class="btn primary big">再玩一次</button>
+        <button id="winHome" class="btn big">换个难度</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 走不动弹窗 ============ -->
+  <div id="stuckOverlay" class="modal" role="dialog" aria-modal="true" aria-label="走不动了">
+    <div class="modal-card">
+      <svg class="mascot big" viewBox="0 0 120 120" aria-hidden="true"><use href="#spider"/></svg>
+      <h2>哎呀，走不动啦</h2>
+      <p class="win-sub">别着急，我们撤销几步，或者重新来一局吧！</p>
+      <div class="modal-actions">
+        <button id="stuckUndo" class="btn primary big">撤销几步</button>
+        <button id="stuckNew" class="btn big">重新开始</button>
+        <button id="stuckHome" class="btn big">回首页</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confetti" aria-hidden="true"></div>
+</div>
+
+<script src="scripts/game.js"></script>
+<script src="scripts/sw-register.js"></script>
+</body>
+</html>

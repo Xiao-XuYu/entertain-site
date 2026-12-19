@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "goal": "在儿童版蜘蛛接龙里认识数字大小与顺序（1~10，进阶 A~K），理解“放到比它大一点的牌上”“同花色连在一起的牌才能一起搬”“同花色从大到小排满一整列就被小蜘蛛收走”，练习观察、提前规划和从错误中重试。",
+  "player": "4-8 岁小朋友，在平板上用手指点着玩，识字不多；靠大牌面、颜色、语音提示和亮框引导来操作。",
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "rule",
+      "statement": "一张牌（或一串同花色的牌）可以搬到比它最上面那张“大 1”的牌上面，不管花色是否一样；也可以搬到空空的牌列里。比如 5 可以放到 6 上面。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "“大 1”指点数正好 +1；大 2 或更小都不行（例如 5 不能放到 7 或 4 上）。",
+      "misconception": "以为要放在比它小的牌上，或者同花色才能放。",
+      "misconceptionSource": "把“从大到小排成一列”误以为落点要更小。",
+      "mechanic": "canDrop：目标列为空，或目标列顶牌 faceUp 且 top.rank === 移动顶牌.rank + 1（不限花色）。",
+      "verification": "E2E 断言：5♠ 可放到 6♥ 上=true；5♠ 放到 4♠ 上=false；5♠ 放到 7♣ 上=false；任何牌可放到空列。"
+    },
+    {
+      "id": "K2",
+      "kind": "rule",
+      "statement": "只有颜色（花色）一样、而且数字一个比一个小 1 连在一起的明牌，才能一起搬走。例如黑桃 8、7、6 连在一起可以一起搬；黑桃 8 和红桃 7 连在一起时只能搬最上面一张。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "背面朝上的牌和它上面的牌不能一起搬；单张明牌总是可以拿。",
+      "misconception": "以为只要数字连着就不管花色一起搬。",
+      "misconceptionSource": "忽略了蜘蛛纸牌“同花色串”的移动限制。",
+      "mechanic": "canPick：从 idx 到列尾都 faceUp，且相邻牌 suit 相同、rank 递减 1。",
+      "verification": "E2E 断言：canPick('♠8,♠7,♠6', 0)=true；canPick('♠8,♥7', 0)=false 而 canPick 下标 1=true；背面牌 canPick=false；点数断开的串=false。"
+    },
+    {
+      "id": "K3",
+      "kind": "rule",
+      "statement": "当某一列从最上面往下正好是同花色、从最大点数（小蜘蛛 10 / 中蜘蛛和大蜘蛛 K）一直连续排到 1 时，这整列会被小蜘蛛自动收走，变成一张织好的网。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "必须是同花色连续整列，列尾正好是 1；收走后该列变空。",
+      "misconception": "以为只要点数排好、花色混着也会被收走。",
+      "misconceptionSource": "看到“从大到小”忽略了“连成一样颜色”。",
+      "mechanic": "completeStart：列尾 maxRank 张牌全部 faceUp、同花色、rank 依次为 maxRank..1；finishTurn 自动移除并 completed.push。",
+      "verification": "E2E 断言：把 1♠ 放到 10♠..2♠ 列上后，该列被收走，completed +1，done-slot.filled 出现；混花色不成列不会被收走。"
+    },
+    {
+      "id": "K4",
+      "kind": "rule",
+      "statement": "点“发牌”会给每一列各发一张明牌。只有每一列都有牌时才能发牌；发牌次数有限：小蜘蛛 3 次，中蜘蛛和大蜘蛛各 5 次。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "只要有一列是空的，发牌按钮就会抖动并提示先填上空列；发完后再点会提示牌已经发完。",
+      "misconception": "以为可以把剩下的牌一次全发完，或者有空列也能发牌。",
+      "misconceptionSource": "把牌库当成了随时可抽的牌堆。",
+      "mechanic": "canDeal：stock.length >= 10 且所有列非空；doDeal 每列 pop 一张并 faceUp=true，stock 一次减 10。",
+      "verification": "E2E 断言：有空格时 canDeal=false 且 doDeal=false；填充后 doDeal=true 每列 +1、stock -10、deals +1；stock 不足一次时 doDeal=false。"
+    },
+    {
+      "id": "K5",
+      "kind": "concept",
+      "statement": "三档难度：小蜘蛛 = 1 种花色（黑桃）、数字 1~10、8 组共 80 张，每列 5 张、可发 3 次；中蜘蛛 = 1 种花色黑桃、A~K、8 组共 104 张，前 4 列 6 张其余 5 张、可发 5 次；大蜘蛛 = 黑桃和红桃各 4 组共 104 张、发牌与中蜘蛛相同。全部收满 8 组就赢啦。",
+      "source": "user",
+      "boundary": "exact",
+      "boundaryNote": "小蜘蛛的 A 显示为“1”，方便刚认数字的小朋友；中/大蜘蛛显示 A、J、Q、K。",
+      "misconception": "以为大蜘蛛是两种花色混着排成一列。",
+      "misconceptionSource": "忽略花色必须一致才能收走。",
+      "mechanic": "MODES 定义 maxRank/suits/cols/sets/deals；newGame 按花色组构造牌堆后洗牌；rankLabels 控制显示。",
+      "verification": "E2E 断言：mini 80 张全为黑桃、rank 1~10 各 8 张、50 张在列上 30 张在牌库；single 104 张全黑桃、A~K 各 8 张；double 黑桃 52 张红桃 52 张、各点数各 4 张；同 seed 两次开局完全相同。"
+    },
+    {
+      "id": "K6",
+      "kind": "concept",
+      "statement": "小朋友不会输：没有计时器；走不动时可以撤销几步、重新开始或回首页；随时可以点“提示”看下一步该搬哪张或该发牌；点“撤销”退回上一步；回首页后进度会自动保存，下次点“继续上次”接着玩。",
+      "source": "user",
+      "boundary": "exact",
+      "boundaryNote": "撤销只回到本局内之前的状态；胜利后存档清空并记录胜场数。",
+      "misconception": "以为没有路走就是输了。",
+      "misconceptionSource": "把纸牌游戏当成有输赢惩罚的闯关。",
+      "mechanic": "doUndo 快照栈；doHint 对 allMoves 评分排序循环高亮，或脉冲发牌按钮；isStuck 在无可行移动且不能发牌时弹 stuckOverlay；localStorage zzkp_save_v1 / zzkp_wins_v1。",
+      "verification": "E2E 断言：doUndo 恢复列、牌库和翻牌；doHint 返回合法移动/DOM 高亮；构造死局后弹出 stuckOverlay 且可撤销；胜利时 wins 计数 +1 且存档清空；回首页后 continueBtn 可见并能恢复。"
+    }
+  ]
+}

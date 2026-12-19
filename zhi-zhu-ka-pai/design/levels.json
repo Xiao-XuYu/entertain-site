@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "sessionMinutes": 6,
+  "beats": [
+    {
+      "id": "first-tap",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": ["K1", "K2"],
+      "newConcepts": ["点一张明牌选中它", "再点另一列把牌搬过去", "能放的位置会亮绿框"],
+      "goal": "从首页点“小蜘蛛”开始；点一列最上面的牌，看到它上浮并出现绿色亮框；再点绿框所在的列把牌搬过去；点错会抖动并听到温和的提示语音。",
+      "minutes": 1
+    },
+    {
+      "id": "big-on-top",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": ["K1"],
+      "newConcepts": ["5 放到 6 上", "大 1 就是比它大一"],
+      "goal": "找到比某列顶牌小 1 的牌搬上去，翻开被压住的背面牌；用“提示”按钮看金色高亮示范。",
+      "minutes": 1.5
+    },
+    {
+      "id": "same-color-run",
+      "kind": "teach",
+      "intendedDifficulty": 2,
+      "rules": ["K2"],
+      "newConcepts": ["同花色连在一起的牌才能一起搬", "大蜘蛛有黑桃和红桃两种颜色"],
+      "goal": "在中蜘蛛或大蜘蛛里找出一串同花色连续递减的牌，点它的最上面一张，整串一起上浮并能一起搬走。",
+      "minutes": 1.5
+    },
+    {
+      "id": "draw-row",
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": ["K4"],
+      "newConcepts": ["发牌给每一列各一张", "有空列时不能发牌", "剩余发牌次数"],
+      "goal": "没有可搬的牌时点“发牌”按钮；把空列填上牌后再发牌；观察“还剩 N 次”的提示。",
+      "minutes": 1
+    },
+    {
+      "id": "weave-a-web",
+      "kind": "practise",
+      "intendedDifficulty": 3,
+      "rules": ["K3", "K5"],
+      "newConcepts": ["同花色从最大排到 1 会被小蜘蛛收走", "收满 8 组就胜利"],
+      "goal": "拼出一整列同花色从 10 (或 K) 到 1 的牌，看到整列飞进网里，底部的“织好的网”徽章点亮；继续到 8 组全部收走弹出胜利画面。",
+      "minutes": 1
+    },
+    {
+      "id": "stuck-and-retry",
+      "kind": "assess",
+      "intendedDifficulty": 3,
+      "rules": ["K6"],
+      "newConcepts": ["走不动时撤销几步", "随时撤销重来", "回首页保存进度"],
+      "goal": "在走不动弹窗里点“撤销几步”回到上一步；或点“重新开始”“回首页”；回首页后看到“继续上次的游戏”并能接着玩。",
+      "minutes": 1
+    }
+  ]
+}
