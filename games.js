@@ -6,5 +6,6 @@ window.GAMES = [
   {"dir":"hanzihandwriting","title":"描红小书法家","desc":"田字格里一笔一画学写汉字","color":"#c8443c","icon":"assets/nav/icons/hanzihandwriting.svg"},
   {"dir":"maze","title":"小公主迷宫","desc":"画出路线，帮小公主找回皇冠","color":"#9b5de5","icon":"assets/nav/icons/maze.svg"},
   {"dir":"wu-ya-guo-yuan","title":"乌鸦果园","desc":"合作摘水果，赶在乌鸦进园之前","color":"#2f6fb0","icon":"assets/nav/icons/wu-ya-guo-yuan.svg"},
-  {"dir":"zhi-zhu-ka-pai","title":"小蜘蛛接龙","desc":"儿童版蜘蛛纸牌，整理同色牌列","color":"#0e8f8f","icon":"assets/nav/icons/zhi-zhu-ka-pai.svg"}
+  {"dir":"zhi-zhu-ka-pai","title":"小蜘蛛接龙","desc":"儿童版蜘蛛纸牌，整理同色牌列","color":"#0e8f8f","icon":"assets/nav/icons/zhi-zhu-ka-pai.svg"},
+  {"dir":"fei-xing-qi","title":"小飞机飞行棋","desc":"1 到 4 人一起玩，点大骰子，让四架小飞机全部到家","color":"#2e9e6b","icon":"fei-xing-qi/icons/icon-192.png"}
 ];
