@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ffb347">
+  <meta name="description" content="小熊推箱子：幼儿园小朋友玩的推箱子游戏，点一点、推一推，把礼物箱推到星星垫上。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="推箱子">
+  <title>小熊推箱子</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-icon-180.png">
+  <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+  <!-- 图标符号 -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-bear" viewBox="0 0 200 200">
+        <circle cx="52" cy="54" r="27" fill="#b5723a" stroke="#8a5a2e" stroke-width="4"/>
+        <circle cx="52" cy="54" r="13" fill="#ffb1a3"/>
+        <circle cx="148" cy="54" r="27" fill="#b5723a" stroke="#8a5a2e" stroke-width="4"/>
+        <circle cx="148" cy="54" r="13" fill="#ffb1a3"/>
+        <ellipse cx="100" cy="104" rx="66" ry="60" fill="#b5723a" stroke="#8a5a2e" stroke-width="4"/>
+        <ellipse cx="57" cy="120" rx="11" ry="7.5" fill="#ff9d9d" opacity=".8"/>
+        <ellipse cx="143" cy="120" rx="11" ry="7.5" fill="#ff9d9d" opacity=".8"/>
+        <ellipse cx="100" cy="124" rx="34" ry="25" fill="#ffe8c8"/>
+        <circle cx="76" cy="96" r="8.5" fill="#3b2a1c"/>
+        <circle cx="73.5" cy="93.5" r="2.8" fill="#fff"/>
+        <circle cx="124" cy="96" r="8.5" fill="#3b2a1c"/>
+        <circle cx="121.5" cy="93.5" r="2.8" fill="#fff"/>
+        <ellipse cx="100" cy="113" rx="10" ry="7" fill="#3b2a1c"/>
+        <ellipse cx="96.5" cy="110.5" rx="3" ry="1.6" fill="#fff" opacity=".55"/>
+        <path d="M88 127 Q100 139 112 127" fill="none" stroke="#3b2a1c" stroke-width="4.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-bear-happy" viewBox="0 0 200 200">
+        <circle cx="52" cy="54" r="27" fill="#b5723a" stroke="#8a5a2e" stroke-width="4"/>
+        <circle cx="52" cy="54" r="13" fill="#ffb1a3"/>
+        <circle cx="148" cy="54" r="27" fill="#b5723a" stroke="#8a5a2e" stroke-width="4"/>
+        <circle cx="148" cy="54" r="13" fill="#ffb1a3"/>
+        <ellipse cx="100" cy="104" rx="66" ry="60" fill="#b5723a" stroke="#8a5a2e" stroke-width="4"/>
+        <ellipse cx="57" cy="120" rx="11" ry="7.5" fill="#ff9d9d" opacity=".9"/>
+        <ellipse cx="143" cy="120" rx="11" ry="7.5" fill="#ff9d9d" opacity=".9"/>
+        <ellipse cx="100" cy="124" rx="34" ry="25" fill="#ffe8c8"/>
+        <path d="M67 99 Q76 87 85 99" fill="none" stroke="#3b2a1c" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M115 99 Q124 87 133 99" fill="none" stroke="#3b2a1c" stroke-width="5.5" stroke-linecap="round"/>
+        <ellipse cx="100" cy="113" rx="10" ry="7" fill="#3b2a1c"/>
+        <ellipse cx="96.5" cy="110.5" rx="3" ry="1.6" fill="#fff" opacity=".55"/>
+        <path d="M84 126 Q100 148 116 126 Z" fill="#b0473a" stroke="#3b2a1c" stroke-width="4" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-box" viewBox="0 0 200 200">
+        <ellipse cx="100" cy="180" rx="62" ry="10" fill="#000" opacity=".13"/>
+        <rect x="28" y="62" width="144" height="112" rx="16" fill="#ff7a59" stroke="#d94f35" stroke-width="5"/>
+        <rect x="20" y="44" width="160" height="42" rx="14" fill="#ff9a78" stroke="#d94f35" stroke-width="5"/>
+        <rect x="91" y="44" width="18" height="130" fill="#ffd45c" stroke="#e0a92e" stroke-width="3"/>
+        <rect x="28" y="86" width="144" height="15" fill="#ffd45c" stroke="#e0a92e" stroke-width="3"/>
+        <ellipse cx="80" cy="40" rx="20" ry="13" fill="#ffd45c" stroke="#e0a92e" stroke-width="3" transform="rotate(-20 80 40)"/>
+        <ellipse cx="120" cy="40" rx="20" ry="13" fill="#ffd45c" stroke="#e0a92e" stroke-width="3" transform="rotate(20 120 40)"/>
+        <circle cx="100" cy="44" r="9" fill="#ffb347" stroke="#e0a92e" stroke-width="3"/>
+        <path d="M34 56 Q44 50 58 52" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 100 100">
+        <polygon points="50,11 60.6,38.4 89.9,40 67.1,58.6 74.7,87 50,71 25.3,87 32.9,58.6 10.1,40 39.4,38.4" fill="currentColor" stroke="rgba(170,115,0,.35)" stroke-width="3" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 100 100">
+        <path d="M32 48 V36 a18 18 0 0 1 36 0 V48" fill="none" stroke="#8a6a3a" stroke-width="9" stroke-linecap="round"/>
+        <rect x="22" y="46" width="56" height="44" rx="10" fill="#c9a15e" stroke="#8a6a3a" stroke-width="4"/>
+        <circle cx="50" cy="65" r="6" fill="#6b4e24"/>
+        <rect x="47" y="67" width="6" height="12" rx="2" fill="#6b4e24"/>
+      </symbol>
+      <symbol id="i-full" viewBox="0 0 100 100">
+        <path d="M14 36 V18 a4 4 0 0 1 4 -4 H36 M64 14 H82 a4 4 0 0 1 4 4 V36 M86 64 V82 a4 4 0 0 1 -4 4 H64 M36 86 H18 a4 4 0 0 1 -4 -4 V64" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 100 100">
+        <polygon points="50,6 90,50 66,50 66,90 34,90 34,50 10,50" fill="currentColor" stroke="rgba(120,30,0,.35)" stroke-width="4" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="app">
+    <!-- ============ 首页 ============ -->
+    <section id="homeScreen" class="screen show" aria-label="首页">
+      <header class="home-top">
+        <div class="hero-mascot">
+          <div class="speech-card">
+            <p id="homeTip">你好呀！我是小熊，帮我把礼物箱推到星星垫上吧！</p>
+            <button id="homeListen" class="pill-btn" type="button"><span class="ico">🔊</span>听一听</button>
+          </div>
+          <div class="hero-bear">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-bear"/></svg>
+          </div>
+        </div>
+        <div class="hero-title">
+          <h1>小熊<span>推箱子</span></h1>
+          <p class="hero-sub">把礼物箱推到星星垫上</p>
+          <div class="hero-actions">
+            <button id="startBtn" class="big-btn primary" type="button"><span class="btn-ico">▶</span><span id="startBtnText">开始玩</span></button>
+            <button id="homeRulesBtn" class="big-btn ghost" type="button"><span class="btn-ico">📖</span>怎么玩</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="chapters-wrap" aria-label="选择关卡">
+        <div class="chapters-head">
+          <h2>选一关</h2>
+          <span id="starTotal" class="star-total">⭐ 0 / 90</span>
+        </div>
+        <div id="chapterList" class="chapter-list"></div>
+      </section>
+
+      <div class="home-tools">
+        <button id="homeSound" class="round-btn" type="button" aria-label="关闭声音"><span class="ico">🔊</span></button>
+        <button id="homeFull" class="round-btn" type="button" aria-label="全屏"><svg class="ico-svg" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-full"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ============ 游戏页 ============ -->
+    <section id="gameScreen" class="screen" aria-label="游戏">
+      <header id="hud">
+        <button id="homeBtn" class="hud-btn" type="button"><span class="ico">🏠</span><span class="lbl">首页</span></button>
+        <div id="levelPill" class="level-pill">
+          <span id="levelChip">第 1 关</span>
+          <span id="levelName">推到星星垫上</span>
+        </div>
+        <div class="hud-tools">
+          <button id="undoBtn" class="hud-btn" type="button"><span class="ico">↩️</span><span class="lbl">撤销</span></button>
+          <button id="restartBtn" class="hud-btn" type="button"><span class="ico">🔄</span><span class="lbl">重来</span></button>
+          <button id="hintBtn" class="hud-btn" type="button"><span class="ico">💡</span><span class="lbl">提示</span></button>
+          <button id="rulesBtn" class="hud-btn icon-only" type="button" aria-label="怎么玩"><span class="ico">❓</span></button>
+          <button id="soundBtn" class="hud-btn icon-only" type="button" aria-label="关闭声音"><span class="ico">🔊</span></button>
+          <button id="fullBtn" class="hud-btn icon-only" type="button" aria-label="全屏"><svg class="ico-svg" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-full"/></svg></button>
+        </div>
+      </header>
+
+      <div id="bubbleBar">
+        <div class="bubble-bear" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#i-bear"/></svg></div>
+        <div id="bubble" aria-live="polite">帮小熊把礼物箱推到星星垫上吧！</div>
+        <div class="step-pill">步数 <b id="moveCount">0</b></div>
+      </div>
+
+      <main id="playArea">
+        <div id="boardWrap"><div id="board" aria-label="推箱子棋盘"></div></div>
+        <div id="dpad" role="group" aria-label="方向按钮">
+          <button class="dpad-btn up" data-dir="up" type="button" aria-label="往上走"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="dpad-btn left" data-dir="left" type="button" aria-label="往左走"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <div class="dpad-center" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#i-star"/></svg></div>
+          <button class="dpad-btn right" data-dir="right" type="button" aria-label="往右走"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="dpad-btn down" data-dir="down" type="button" aria-label="往下走"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ============ 规则弹窗 ============ -->
+    <div id="rulesOverlay" class="modal" hidden>
+      <div class="modal-card rules-card" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+        <div class="modal-head">
+          <h2 id="rulesTitle">怎么玩？</h2>
+          <button id="rulesCloseX" class="close-btn" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div class="rules-list">
+          <div class="rule-row speakable" data-voice="rule_1" tabindex="0">
+            <span class="rule-num n1">1</span>
+            <span class="rule-emoji">👆</span>
+            <span class="rule-text">点一下格子，小熊就会走过去。点方向按钮，小熊就走一步。</span>
+          </div>
+          <div class="rule-row speakable" data-voice="rule_2" tabindex="0">
+            <span class="rule-num n2">2</span>
+            <span class="rule-emoji">🐻📦</span>
+            <span class="rule-text">小熊朝着礼物箱走过去，就能把箱子往前推一步。</span>
+          </div>
+          <div class="rule-row speakable" data-voice="rule_3" tabindex="0">
+            <span class="rule-num n3">3</span>
+            <span class="rule-emoji">↩️</span>
+            <span class="rule-text">箱子只能推，不能拉。要是箱子卡在角落里，点撤销，我们退回去。</span>
+          </div>
+          <div class="rule-row speakable" data-voice="rule_4" tabindex="0">
+            <span class="rule-num n4">4</span>
+            <span class="rule-emoji">⭐</span>
+            <span class="rule-text">把所有的礼物箱都推到星星垫上，就过关啦！</span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="rulesListen" class="big-btn primary" type="button"><span class="btn-ico">🔊</span>听一听</button>
+          <button id="rulesClose" class="big-btn ghost" type="button">知道啦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 通关弹窗 ============ -->
+    <div id="winOverlay" class="modal" hidden>
+      <div class="modal-card win-card" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+        <div class="win-bear"><svg viewBox="0 0 200 200" aria-hidden="true"><use id="winBearUse" href="#i-bear-happy"/></svg></div>
+        <h2 id="winTitle">太棒啦！</h2>
+        <div id="winStars" class="win-stars" aria-label="获得的星星"></div>
+        <p id="winInfo" class="win-info"></p>
+        <div class="win-actions">
+          <button id="winNext" class="big-btn primary" type="button">下一关 <span class="btn-ico">▶</span></button>
+          <button id="winReplay" class="big-btn ghost" type="button"><span class="btn-ico">🔄</span>再玩一次</button>
+          <button id="winHome" class="big-btn ghost" type="button"><span class="btn-ico">🏠</span>回首页</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="confetti" aria-hidden="true"></div>
+  </div>
+
+  <script src="./scripts/levels.js"></script>
+  <script src="./scripts/game.js"></script>
+  <script src="./scripts/sw-register.js"></script>
+</body>
+</html>

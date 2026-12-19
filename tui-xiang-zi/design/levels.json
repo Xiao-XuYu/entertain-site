@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "sessionMinutes": 6,
+  "beats": [
+    {
+      "id": "push-right",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": ["K1", "K2", "K3"],
+      "newConcepts": ["点“开始玩”进入第 1 关", "小熊站到箱子左边，往右推", "箱子推到星星垫上就过关"],
+      "goal": "第 1 关（推到星星垫上）：按两次右方向键或点箱子，把箱子向右推两格到星星垫上，听到叮一声并看到星星和通关弹窗。",
+      "minutes": 1
+    },
+    {
+      "id": "four-directions",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": ["K1", "K2", "K3"],
+      "newConcepts": ["往左、往上也能推", "绕到箱子后面再推"],
+      "goal": "第 2-4 关（往左推一推、往上推一推、绕到箱子后面）：用方向键、点格子寻路或滑动，从不同方向把箱子推到星星垫上。",
+      "minutes": 1.5
+    },
+    {
+      "id": "try-hint-undo",
+      "kind": "teach",
+      "intendedDifficulty": 2,
+      "rules": ["K4", "K6"],
+      "newConcepts": ["提示按钮会点亮下一个方向", "撤销可以退回上一步", "重来要再点一次确认"],
+      "goal": "第 5-8 关（两个礼物箱等）：故意推错一步，用“撤销”退回；点“提示”看金色箭头跟着走；点“重来”体验二次确认。",
+      "minutes": 1.5
+    },
+    {
+      "id": "plan-order",
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": ["K2", "K3", "K4"],
+      "newConcepts": ["先推哪个箱子有顺序", "别把箱子推到墙角"],
+      "goal": "第 9-20 关（动动脑筋）：多个箱子需要想好先后顺序；如果箱子被推进死角会听到温和的提醒，用撤销重来。",
+      "minutes": 1.5
+    },
+    {
+      "id": "little-master",
+      "kind": "assess",
+      "intendedDifficulty": 3,
+      "rules": ["K1", "K2", "K3", "K4", "K5"],
+      "newConcepts": ["独立规划路线", "少走几步拿三颗星"],
+      "goal": "第 21-30 关（小小达人）：独立完成较难的关卡；第 30 关通关后看到“全部通关！”大星星，所有章节点亮。",
+      "minutes": 1
+    }
+  ]
+}

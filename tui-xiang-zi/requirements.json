@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "frozen": false,
+  "userWords": "做幼儿园小朋友玩的推箱子游戏，用平板玩，使用skill：D:\\files\\ai\\sites\\zhua-lao-yin\\.ref\\Game-Anything，不用浏览器tts，要支持发布到线上，暂不发布，要支持pwa",
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "做幼儿园小朋友玩的推箱子游戏",
+      "text": "做一个给幼儿园小朋友玩的推箱子：30 关分三章（小试身手 1-10、动动脑筋 11-20、小小达人 21-30），规则简单（把礼物箱推到星星垫上、只能推不能拉），大按钮、大棋子、中文语音鼓励，不识字也能自己玩。",
+      "check": {
+        "kind": "visual",
+        "look": "Home screen shows a cute bear mascot, a big 开始玩 button and 3 chapters with 30 numbered levels; in game a big bear, coral gift boxes and star goal pads are clear at a glance."
+      }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "用平板玩",
+      "text": "面向平板触控：方向键、点格子自动寻路/推箱、滑动、键盘都能操作；可点按钮 ≥44px、方向键 ≥64px；横屏 1024×768 与竖屏 768×1024 都完整显示不滚动；提供全屏按钮。",
+      "check": {
+        "kind": "play",
+        "look": "Real clicks on D-pad, board cells and taps work; 1024x768 and 768x1024 have no page scroll and all controls stay inside the viewport."
+      }
+    },
+    {
+      "id": "R3",
+      "source": "user",
+      "quote": "使用skill：D:\\files\\ai\\sites\\zhua-lao-yin\\.ref\\Game-Anything",
+      "text": "按 Game-Anything 规范提供 ga.json、requirements.json、design/knowledge.json、design/levels.json；由于 skill 的 ga CLI 不可用，沿用兄弟项目手写对齐的纯静态布局，并保留 AGENTS.md 与 README.md。",
+      "check": {
+        "kind": "files",
+        "look": "ga.json, requirements.json, design/knowledge.json, design/levels.json, AGENTS.md, README.md exist and parse."
+      }
+    },
+    {
+      "id": "R4",
+      "source": "user",
+      "quote": "不用浏览器tts",
+      "text": "禁用浏览器 speechSynthesis / SpeechSynthesisUtterance，所有语音使用预生成的中文 mp3（edge-tts）放在 voice/ 下，通过 <audio> 播放；代码中不出现 speechSynthesis 调用。",
+      "check": {
+        "kind": "files",
+        "look": "grep speechSynthesis in scripts/ is empty; all 24 voice/*.mp3 exist, load 200 and play through Audio."
+      }
+    },
+    {
+      "id": "R5",
+      "source": "user",
+      "quote": "要支持发布到线上，暂不发布",
+      "text": "提供 deploy.sh 一键同步到线上仓库并推送（robocopy 到 entertain-site/tui-xiang-zi 后 git add/commit/push），但本次不执行、不提交代码。",
+      "check": {
+        "kind": "files",
+        "look": "deploy.sh exists and is executable; no deployment performed."
+      }
+    },
+    {
+      "id": "R6",
+      "source": "user",
+      "quote": "要支持pwa",
+      "text": "支持 PWA 安装与离线：manifest.webmanifest（name/icons/display standalone/theme_color）、192/512/apple 图标、service worker 预缓存页面、样式、脚本、图标与全部语音，注册脚本 scripts/sw-register.js。",
+      "check": {
+        "kind": "play",
+        "look": "manifest 200 with valid fields, sw.js 200, icons 200, service worker registers and caches assets."
+      }
+    },
+    {
+      "id": "R7",
+      "source": "derived",
+      "quote": "幼儿园小朋友玩的推箱子",
+      "text": "为小朋友设计的贴心辅助：每步语音鼓励、推到星星垫上会叮一声、撤销、重来（二次确认防误触）、提示（自动求解并高亮下一个方向）、箱推进角落或死局时温和提醒并提示撤销、进度与星数自动保存。",
+      "check": {
+        "kind": "play",
+        "look": "Hint highlights next D-pad arrow; undo/restart work; pushing a box into a dead corner triggers stuck state and hint_stuck voice; progress persists across reload."
+      }
+    }
+  ]
+}

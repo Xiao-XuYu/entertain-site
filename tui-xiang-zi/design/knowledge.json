@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "goal": "在儿童版推箱子里认识上、下、左、右方向和平面格子地图，理解“箱子只能推、不能拉”“要把每个箱子都推到星星垫上”“顺序很重要，箱子被推到墙角就推不出来了”，练习观察路线、按顺序操作和犯错后勇敢重试。",
+  "player": "3-6 岁幼儿园小朋友，在平板上用手指点着玩，识字不多；靠大棋子、亮色星星垫、语音鼓励、方向键和“提示”按钮来操作。",
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "rule",
+      "statement": "小熊可以走上、下、左、右四个方向的地板；木块墙不能走，箱子挡路也走不过去。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "只能四方向移动，不能斜走；一回合只走一格。",
+      "misconception": "以为可以斜着走或者穿过箱子。",
+      "misconceptionSource": "把棋盘当成自由移动的卡通场景。",
+      "mechanic": "tryMove(dir)：目标格是墙或箱子时小熊不动，播 bump 音效并气泡提示“前面挡住啦”。",
+      "verification": "E2E 断言：撞墙后玩家位置、步数不变并出现气泡；撞箱子同理。"
+    },
+    {
+      "id": "K2",
+      "kind": "rule",
+      "statement": "箱子只能推，不能拉：小熊要站到箱子旁边，朝着箱子的方向走，才能把箱子往前推一格。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "推箱子时箱子后面（再往前一格）必须是空地板或星星垫，不能是墙或另一个箱子。",
+      "misconception": "以为可以拉着箱子走，或者从任意方向把箱子吸过来。",
+      "misconceptionSource": "生活里可以拖行李箱，容易迁移到推箱子。",
+      "mechanic": "tryMove：dest=玩家+dir；若 dest 上有箱子，再检查 dest+dir 非墙且无箱，满足则箱子与玩家一起前进一格，否则播 push_blocked 反馈。",
+      "verification": "E2E 断言：贴墙箱子推不动（箱子位置不变、pushes 不增）；合法推箱后箱子与玩家各前进一格。"
+    },
+    {
+      "id": "K3",
+      "kind": "rule",
+      "statement": "把每一个礼物箱都推到闪闪的星星垫上，全部箱子都在星星垫上就过关啦！",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "目标位置也可以先站小熊或当通道；箱子推上去后变成金色并带有星星角标；全部箱子都在目标上时立即过关。",
+      "misconception": "以为小熊站在星星垫上就赢，或者推到垫子旁边就算。",
+      "misconceptionSource": "把“人到位”当成过关条件。",
+      "mechanic": "afterMove：检查所有箱子坐标 ∈ goalSet，全部满足则 onWin()。",
+      "verification": "E2E 断言：箱子数量≠目标数时永不判定过关；全部就位后 status='won' 且弹出通关窗。"
+    },
+    {
+      "id": "K4",
+      "kind": "rule",
+      "statement": "箱子被推到没有星星垫的墙角后可能就推不出来了（死格），这时按“撤销”退回去换个方向再推。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "死格判定：从目标格反向“拉箱”搜索不可达的格子；只推不拉，箱子一旦进入就再也回不到目标。",
+      "misconception": "以为卡住只能从头再来，或者硬推就能出来。",
+      "misconceptionSource": "不知道可以撤销。",
+      "mechanic": "buildCtx.alive 反向拉箱 BFS 计算安全格；箱子进死格立即 stuck=true + corner_stuck 语音；否则 220ms 后求解器检测 unsolvable 再判卡死；提示按钮在卡死时只建议撤销。",
+      "verification": "E2E 断言：把箱子推进角落非目标格后 stuck=true、气泡提示卡住、hint()=false；undo() 后恢复并可继续通关。"
+    },
+    {
+      "id": "K5",
+      "kind": "rule",
+      "statement": "有过关顺序：一关一关解锁，前 10 关是“小试身手”，11-20 关是“动动脑筋”，21-30 关是“小小达人”。",
+      "source": "design",
+      "boundary": "exact",
+      "boundaryNote": "初始只解锁第 1 关；通关第 N 关解锁第 N+1 关；星数 1-3 星按步数与 par 比较。",
+      "misconception": "直接点没解锁的高关卡。",
+      "misconceptionSource": "好奇想直接玩后面的。",
+      "mechanic": "progress.unlocked、stars、lastLevel 存 localStorage txz_progress_v1；锁关点击抖动并播 locked 语音。",
+      "verification": "E2E 断言：初始 29 个锁；点锁关不进入游戏；通关第 1 关后 unlocked=2、stars[1]=3。"
+    },
+    {
+      "id": "K6",
+      "kind": "rule",
+      "statement": "点空白格子小熊会自己走过去；点礼物箱小熊会自己绕到箱子后面把它推一格；也可以用下面的方向键或滑动。",
+      "source": "design",
+      "boundary": "exact",
+      "boundaryNote": "点箱子时在 4 个可推方向里挑路线最短、优先能推上目标、不推进死格的方向。",
+      "misconception": "以为点一下箱子能直接瞬移。",
+      "misconceptionSource": "习惯点选即生效。",
+      "mechanic": "handleTapCell + BFS findWalkPath + tapBox 评分 + runQueue 逐步执行；点不到的地方播 tap_unreachable 语音。",
+      "verification": "E2E 断言：真实点击地图上的箱子和地板能完成移动/推箱并改变步数。"
+    }
+  ]
+}

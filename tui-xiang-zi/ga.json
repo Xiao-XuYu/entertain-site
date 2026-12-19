@@ -1,0 +1,33 @@
+{
+  "id": "tui-xiang-zi",
+  "license": { "code": "MIT" },
+  "title": "小熊推箱子",
+  "subtitle": "Sokoban for Preschoolers",
+  "pipeline": 2,
+  "tagline": "帮小熊把礼物箱推到闪闪的星星垫上：点一下箱子小熊就自己走过去推，推不动、推错了按“撤销”就能重来！",
+  "domain": "Sokoban (推箱子): grid walls, floor, goal tiles, boxes pushed one step at a time, the rule that boxes can only be pushed and never pulled, dead corners, undo, restart, hints.",
+  "knowledgeGoal": "认识方向（上、下、左、右）与简单的格子地图；理解“箱子只能推不能拉”“要把箱子推到星星垫上”“箱子被推到墙角就推不出来了”；练习观察路线、按顺序操作和犯错后重试。",
+  "genre": "kids single-player grid puzzle",
+  "playerModes": ["single"],
+  "audience": "preschool children (3-6 years) playing on a tablet with an adult nearby",
+  "minutes": 6,
+  "entry": "index.html",
+  "viewport": { "width": 1024, "height": 768 },
+  "version": "0.1.0",
+  "onboarding": {
+    "firstAction": "#startBtn"
+  },
+  "play": {
+    "mode": "open",
+    "steps": [
+      { "click": "#startBtn", "expect": "帮小熊把礼物箱推到星星垫上吧！" },
+      { "click": ".dpad-btn.right", "expect": "小熊把礼物箱往右推了一格" },
+      { "click": ".dpad-btn.right", "expect": "太棒啦！" }
+    ]
+  },
+  "firstlook": "A warm sky-blue-and-green home screen: a smiling brown bear mascot with a speech bubble and a “听一听” pill, a big orange “开始玩” button and a “怎么玩” ghost button, three chapter cards (小试身手 / 动动脑筋 / 小小达人) holding 30 numbered level buttons with lock icons and star slots, a star counter, and corner tool buttons (sound, fullscreen). In game: a top HUD (首页 / 关卡名 / 撤销 / 重来 / 提示 / 规则 / 声音 / 全屏), a bear speech bubble with step count, a wooden-block bordered board with a cute bear, coral gift boxes with ribbons and glowing star goal pads, plus a big 3x3 D-pad below.",
+  "accessibility": {
+    "voice": "Pre-generated Chinese voice clips (edge-tts mp3, no browser speechSynthesis) for welcome, rules, in-game feedback, stuck and win.",
+    "touch": "All buttons >= 44px, D-pad >= 64px, tap-a-cell pathfinding, swipe, keyboard fallback, no zoom, fullscreen toggle."
+  }
+}
