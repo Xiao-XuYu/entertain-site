@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "frozen": false,
+  "userWords": "做幼儿园小朋友玩的木头人游戏，用平板玩，使用skill：D:\\files\\ai\\sites\\zhua-lao-yin\\.ref\\Game-Anything，支持1到2人游玩，不用浏览器tts，要支持发布到线上，暂不发布，要支持pwa",
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "做幼儿园小朋友玩的木头人游戏",
+      "text": "做一个给幼儿园小朋友玩的「一二三，木头人」：喊数时（绿灯）按住往前走，木头人转身时（红灯）松手定住；宽限期后还在动就被发现、扣一颗心并后退一点，3 颗心扣完输；单人走到星星终点获胜，中文语音全程预生成 mp3，不识字也能玩。",
+      "check": {
+        "kind": "visual",
+        "look": "Home screen shows a wooden-puppet mascot, big 一个人玩 / 两个人玩 buttons and 怎么玩/声音/全屏 tools; in game the caller puppet flips, chant bubble 一二三木头人！ shows, light turns green/red, lanes show bear/bunny runners, hearts and finish stars."
+      }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "用平板玩",
+      "text": "面向平板触控：所有按钮 ≥44px，按住屏幕任意位置即前进，横屏 1024×768 与竖屏 768×1024 都完整显示不滚动，提供全屏按钮，支持多点触控。",
+      "check": {
+        "kind": "play",
+        "look": "E2E asserts button sizes >=44px, no element overflows viewport in 1024x768 and 768x1024 for home/game/overlay/how modal, mouse/touch pointer hold/release works and two-finger touch controls both lanes."
+      }
+    },
+    {
+      "id": "R3",
+      "source": "user",
+      "quote": "支持1到2人游玩",
+      "text": "支持单人和同屏双人：双人时左右半屏各一名玩家（1 号小熊 / 2 号小兔），各自记进度和 3 颗心；先到终点者胜，或一方 3 颗心扣完对方胜。",
+      "check": {
+        "kind": "play",
+        "look": "E2E: 2P mode creates two lanes with distinct runners, left/right split controls only its own player, two simultaneous touches move both, p1_caught/p2_caught and p1_out/p2_out/p1_win/p2_win voices and overlays appear."
+      }
+    },
+    {
+      "id": "R4",
+      "source": "user",
+      "quote": "不用浏览器tts",
+      "text": "所有语音提示使用 tools/gen_voice.py 预生成的 voice/*.mp3（edge-tts），运行时不调用 speechSynthesis。",
+      "check": {
+        "kind": "files",
+        "look": "voice/ contains 28 mp3 files matching sw.js VOICE_KEYS; scripts/game.js has no speechSynthesis.speak usage; E2E asserts window.__speech === 0."
+      }
+    },
+    {
+      "id": "R5",
+      "source": "user",
+      "quote": "要支持发布到线上，暂不发布",
+      "text": "提供 deploy.sh 发布脚本（robocopy 到 entertain-site/mu-tou-ren 并提交推送），但本次不执行发布，也不自动提交 git。",
+      "check": {
+        "kind": "files",
+        "look": "deploy.sh exists at project root and is not executed; git status remains uncommitted for the user."
+      }
+    },
+    {
+      "id": "R6",
+      "source": "user",
+      "quote": "要支持pwa",
+      "text": "提供 manifest.webmanifest、icons（192/512/apple-180）、service worker 预缓存全部静态资源与 28 条语音，可离线启动游玩。",
+      "check": {
+        "kind": "play",
+        "look": "E2E: SW becomes active and controls the page, cache mu-tou-ren-v2 holds index.html/styles/scripts/manifest/icons and 28 mp3s; ctx.set_offline(True) + reload still boots home and offline voice fetch succeeds."
+      }
+    },
+    {
+      "id": "R7",
+      "source": "derived",
+      "quote": "幼儿园小朋友玩的木头人",
+      "text": "贴心辅助：慢慢玩/快一点两档难度、声音开关记忆、怎么玩 4 步语音弹窗、倒计时数字一二三配合喊声、安全定住夸奖语音、被抓印章与轻微后退、彩带星星结算、再来一次/回首页。",
+      "check": {
+        "kind": "play",
+        "look": "E2E covers howto modal voices, sound toggle persisted in localStorage, diff switch persisted, count_1..3/statue/safe/caught/win/lose voices, caught stamp, 3 stars + confetti overlay, btnAgain resets state and btnHome2 returns home."
+      }
+    }
+  ]
+}

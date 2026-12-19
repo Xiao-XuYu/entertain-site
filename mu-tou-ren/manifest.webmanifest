@@ -1,0 +1,28 @@
+{
+  "name": "一二三木头人",
+  "short_name": "木头人",
+  "description": "幼儿园小朋友的木头人游戏：木头人喊一二三，你按住走，他一转身就快点定住！支持一人玩和两人同屏比赛。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#bfe9ff",
+  "theme_color": "#ff8a3d",
+  "categories": ["games", "kids"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

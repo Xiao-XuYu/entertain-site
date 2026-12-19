@@ -1,0 +1,30 @@
+{
+  "id": "mu-tou-ren",
+  "license": { "code": "MIT" },
+  "title": "一二三·木头人",
+  "subtitle": "Red Light, Green Light for Preschoolers",
+  "pipeline": 2,
+  "tagline": "喊“一二三，木头人”时按住往前走，木头人一转身就马上松手定住；一个人走到星星终点，或者两个人一人一边比一比！",
+  "domain": "Red Light, Green Light (123 Wooden Man): green/walk phase and red/freeze phase, impulse control, listening to counted cues, reaction inhibition with a short grace window, penalty hearts on movement during freeze.",
+  "knowledgeGoal": "练习听口令和“停/走”的自我控制：听到“一二三”往前走，听到“木头人”马上停下来定住；理解轮流、等待和遵守规则，输了也没关系、可以再来一次。",
+  "genre": "kids single/two-player reaction & impulse-control game",
+  "playerModes": ["single", "two-player"],
+  "audience": "preschool children (3-6 years) playing on a tablet with an adult nearby",
+  "minutes": 5,
+  "entry": "index.html",
+  "viewport": { "width": 1024, "height": 768 },
+  "version": "0.1.0",
+  "onboarding": {
+    "firstAction": "#btn1p"
+  },
+  "play": {
+    "mode": "open",
+    "steps": [
+      { "click": "#btn1p", "expect": "准备好啦！" },
+      { "press": ".lane .track", "expect": "可以走啦！按住屏幕小熊往前走" },
+      { "release": ".lane .track", "expect": "木头人转身时已松手，喊“好棒，定住啦！”" }
+    ]
+  },
+  "firstlook": "A bright orange-sky-and-green-hill home screen with a big “一二三 木头人” title, a smiling wooden-puppet mascot with a speech bubble and a “听一听” pill, two big buttons “一个人玩” (orange) and “两个人玩” (blue), and a bottom row of 慢慢玩/快一点, 怎么玩, 声音, 全屏. In game: a top bar (home/sound/full), a stage with the caller wooden puppet (front when watching, flipped to back when counting), a chant bubble 一 二 三 木头人！ and a traffic light, then one or two vertical lanes with dashed tracks, finish stars and a heart row.",
+  "accessibility": "Large touch targets (>=44px) on all buttons, pointer/touch multi-touch support for 2P, no timers requiring fast reading, pre-generated voice cues for every state change, mute toggle persisted in localStorage."
+}

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "goal": "在儿童版「一二三，木头人」里练习听口令与自我控制：绿灯（喊数）时按住往前走，红灯（木头人转身）时立刻松手定住；理解轮流、等待和守规则，输了也没关系、可以再来一次。",
+  "player": "3-6 岁幼儿园小朋友，在平板上用手指按住屏幕玩，识字不多；靠大按钮、大角色、彩色信号灯、数字气泡和预生成中文语音来理解规则。",
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "rule",
+      "statement": "喊“一二三”的时候（绿灯）可以走：按住屏幕就往前走，松手就停下。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "只有 go 阶段按住才会增加进度；settle 准备阶段按住无效。",
+      "misconception": "以为随时按住都能走，或者点一下就会一直走。",
+      "misconceptionSource": "把按住前进当成点击切换。",
+      "mechanic": "loop() 仅在 st.phase==='go' 时给按住的玩家加 c.walk*dt；pointerdown 开始按住、pointerup/pointercancel 松开。",
+      "verification": "E2E：go 阶段鼠标按住 progress>0.02、松手后不再增长；settle 阶段按住不前进。"
+    },
+    {
+      "id": "K2",
+      "kind": "rule",
+      "statement": "听到“木头人！”（红灯、木头人转身）要马上松开手、定住不动。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "转身后有短暂宽限期（慢慢玩 600ms / 快一点 420ms），宽限内松手不算被抓。",
+      "misconception": "以为慢一点点松手也没关系，或者一直按着不动也没事。",
+      "misconceptionSource": "幼儿反应抑制能力还在发展中，需要宽限和视觉计时提示。",
+      "mechanic": "enterWatch() 设置 watchStart 与宽限期，lane 显示 danger 告警，宽限内松手为安全。",
+      "verification": "E2E：forceTurn 后 250ms 内 lives 不变且有 danger 样式；宽限内松手后 watch 结束 lives 仍为 3 并播 safe 语音。"
+    },
+    {
+      "id": "K3",
+      "kind": "rule",
+      "statement": "红灯宽限过后还按着，就是“被发现”了：扣一颗爱心，并往后退一小步；同一个红灯阶段每人最多被抓一次。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "knock 后退：慢慢玩 0.10 / 快一点 0.12；同一红阶段 caughtRound 防止连扣。",
+      "misconception": "以为被抓了一次会立刻再扣一颗心。",
+      "misconceptionSource": "不理解一轮只结算一次。",
+      "mechanic": "catchPlayer() 扣心、减少 progress、盖 caught-stamp、播 caught/p1_caught/p2_caught 语音；caughtRound 在下次 startGo 重置。",
+      "verification": "E2E：超时仍按住后 lives 3→2、progress 回退 >0.05、出现被抓语音和印章、同阶段再操作不重复扣心。"
+    },
+    {
+      "id": "K4",
+      "kind": "rule",
+      "statement": "爱心全部用完（被抓住 3 次）就输啦：单人失败、双人则对方获胜。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "每人 3 颗心。",
+      "misconception": "以为可以无限次被抓。",
+      "misconceptionSource": "无。",
+      "mechanic": "lives<=0 时 p.out=true，1P endGame('lose')、2P endGame('win', 1-p.idx)，播 lose_1p 或 p{out}_out。",
+      "verification": "E2E：1P 三次被抓出现“被发现了三次”弹窗与 lose_1p；2P 1 号三次被抓出现“2号赢啦！”与 p1_out 且赛道变灰。"
+    },
+    {
+      "id": "K5",
+      "kind": "rule",
+      "statement": "先走到星星终点的小朋友赢啦！",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "progress 到 1.0 即到达；双人先到者胜。",
+      "misconception": "以为要走满很多圈或者比较谁被抓得少。",
+      "misconceptionSource": "无。",
+      "mechanic": "loop 中 progress>=1 或 setProgress 到 1 时 endGame('win', p.idx)，弹窗 3 颗星 + 彩带，播 win_1p / p{win}_win。",
+      "verification": "E2E：1P 到终点出现“你赢啦！”3 星、彩带、win_1p；2P 2 号先到出现“2号赢啦！”与 p2_win。"
+    },
+    {
+      "id": "K6",
+      "kind": "rule",
+      "statement": "两个人玩时一人一边：左边的小朋友控制 1 号小熊，右边的小朋友控制 2 号小兔，两个人可以同时按住自己的那一边。",
+      "source": "domain",
+      "boundary": "exact",
+      "boundaryNote": "playerForX：x < innerWidth/2 归 1 号，否则归 2 号；用 pointerId 区分多点触控。",
+      "misconception": "以为按住屏幕哪里都能让两个角色一起走。",
+      "misconceptionSource": "单人习惯按任意位置。",
+      "mechanic": "每个玩家维护 pointers Set，pointerdown 按 x 分配，pointerup/cancel/blur/visibilitychange 释放。",
+      "verification": "E2E：左半屏 pointerdown 只让 1 号 holding；再用第二个 pointerId 按右半屏两边同时前进；松开 2 号后 1 号继续走而 2 号停下。"
+    }
+  ]
+}
