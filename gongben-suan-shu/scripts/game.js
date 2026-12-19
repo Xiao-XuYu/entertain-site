@@ -27,6 +27,10 @@
     pos: { name: '找位置', icon: '🧭', color: '#6c5ce7', intro: 'mode_pos', tag: '上上下下左右' },
     seq: { name: '数字排队', icon: '🚂', color: '#e84393', intro: 'mode_seq', tag: '找找缺了哪个数' },
     rank: { name: '第几个', icon: '🥇', color: '#0984e3', intro: 'mode_rank', tag: '从左边数一数' },
+    color: { name: '认颜色', icon: '🎨', color: '#f06595', intro: 'mode_color', tag: '红橙黄绿蓝紫' },
+    shadow: { name: '找影子', icon: '🌑', color: '#546de5', intro: 'mode_shadow', tag: '猜猜是谁的影子' },
+    common: { name: '小常识', icon: '💡', color: '#fa8231', intro: 'mode_common', tag: '生活中的小知识' },
+    riddle: { name: '猜一猜', icon: '🧠', color: '#8854d0', intro: 'mode_riddle', tag: '听谜语猜猜是谁' },
   };
   const MODE_ORDER = Object.keys(MODES);
   const TOTAL_Q = 5;
@@ -41,6 +45,15 @@
     'q_big', 'q_small', 'q_make', 'q_pos_up', 'q_pos_down', 'q_pos_left', 'q_pos_right',
     'q_seq', 'q_rank_fruit_1', 'q_rank_fruit_2', 'q_rank_fruit_3', 'q_rank_fruit_4',
     'q_rank_animal_1', 'q_rank_animal_2', 'q_rank_animal_3', 'q_rank_animal_4',
+    'q_rank_vehicle_1', 'q_rank_vehicle_2', 'q_rank_vehicle_3', 'q_rank_vehicle_4',
+    'mode_color', 'mode_shadow', 'mode_common', 'mode_riddle',
+    'q_color_red', 'q_color_orange', 'q_color_yellow', 'q_color_green', 'q_color_blue', 'q_color_purple',
+    'q_shadow',
+    'q_common_1', 'q_common_2', 'q_common_3', 'q_common_4', 'q_common_5',
+    'q_common_6', 'q_common_7', 'q_common_8', 'q_common_9', 'q_common_10',
+    'q_riddle_1', 'q_riddle_2', 'q_riddle_3', 'q_riddle_4', 'q_riddle_5',
+    'q_riddle_6', 'q_riddle_7', 'q_riddle_8', 'q_riddle_9', 'q_riddle_10',
+    'q_shape_rectangle', 'q_shape_oval',
     'praise_1', 'praise_2', 'praise_3', 'wrong_1', 'wrong_2', 'round_done',
   ];
 
@@ -48,6 +61,9 @@
     { e: '🍎', n: '苹果' }, { e: '🍌', n: '香蕉' }, { e: '🍓', n: '草莓' }, { e: '🍇', n: '葡萄' },
     { e: '🐤', n: '小鸡' }, { e: '🐟', n: '小鱼' }, { e: '⭐', n: '星星' }, { e: '🌸', n: '小花' },
     { e: '🍬', n: '糖果' }, { e: '🐞', n: '瓢虫' }, { e: '🍪', n: '饼干' }, { e: '🎈', n: '气球' },
+    { e: '🐰', n: '小兔' }, { e: '🐸', n: '小青蛙' }, { e: '🦋', n: '蝴蝶' }, { e: '⚽', n: '足球' },
+    { e: '🍭', n: '棒棒糖' }, { e: '🍉', n: '西瓜' }, { e: '🍦', n: '冰淇淋' }, { e: '🌈', n: '彩虹' },
+    { e: '🌻', n: '向日葵' }, { e: '🐢', n: '小乌龟' },
   ];
   const RANK_CATS = [
     { key: 'fruit', label: '水果', items: [
@@ -56,20 +72,29 @@
     { key: 'animal', label: '小动物', items: [
       { e: '🐶', n: '小狗' }, { e: '🐱', n: '小猫' }, { e: '🐰', n: '小兔' }, { e: '🐼', n: '熊猫' },
     ] },
+    { key: 'vehicle', label: '交通工具', items: [
+      { e: '🚗', n: '小汽车' }, { e: '🚌', n: '公交车' }, { e: '🚲', n: '自行车' }, { e: '🚂', n: '小火车' },
+    ] },
   ];
-  const PATTERN_POOL = ['🍎', '🍌', '⭐', '🔵', '🔺', '🐤', '🌸', '🍇', '🐟', '🍓', '💛', '🟢'];
+  const PATTERN_POOL = ['🍎', '🍌', '⭐', '🔵', '🔺', '🐤', '🌸', '🍇', '🐟', '🍓', '💛', '🟢', '🚗', '🐶', '🍭', '🌈'];
   const ODD_SETS = [
     { name: '水果', items: ['🍎', '🍌', '🍇', '🍓', '🍉', '🍑', '🍍', '🍒'], odds: ['🚗', '🐶', '⚽', '✏️'] },
     { name: '小动物', items: ['🐶', '🐱', '🐰', '🐼', '🐷', '🐸', '🐵', '🦊'], odds: ['🍎', '🚌', '🌼', '📕'] },
     { name: '交通工具', items: ['🚗', '🚌', '🚲', '🚂', '✈️', '🚢', '🚕', '🚜'], odds: ['🍌', '🐱', '⭐', '🍰'] },
     { name: '好吃的', items: ['🍰', '🍪', '🍭', '🍦', '🍩', '🍫', '🍬', '🥧'], odds: ['🚗', '🐶', '📚', '✏️'] },
     { name: '学习用品', items: ['✏️', '📕', '📏', '🎒', '🖍️', '📒', '📎', '✂️'], odds: ['🍎', '🐱', '🚗', '🌸'] },
+    { name: '蔬菜', items: ['🥕', '🥦', '🌽', '🍅', '🥒', '🍆', '🥔', '🧄'], odds: ['🚗', '🐶', '⭐', '✏️'] },
+    { name: '花草', items: ['🌸', '🌻', '🌷', '🌹', '🌼', '💐', '🌺', '🍀'], odds: ['🚗', '🐱', '📕', '🍎'] },
+    { name: '大自然', items: ['☀️', '🌙', '⭐', '☁️', '🌈', '❄️', '🌊', '⛰️'], odds: ['🚗', '🐶', '🍎', '✏️'] },
   ];
   const MATCH_SETS = [
     ['🍎', '🍌', '🍇', '🍓', '🍉', '🍑', '🍍', '🍒', '🥝', '🍊'],
     ['🐶', '🐱', '🐰', '🐼', '🐷', '🐸', '🐵', '🦊', '🐯', '🐮'],
     ['🚗', '🚌', '🚲', '🚂', '✈️', '🚢', '🚕', '🚑', '🚒', '🚜'],
     ['⭐', '⚽', '🔵', '🔺', '🟢', '❤️', '🟡', '🟣', '🟠', '🟤'],
+    ['🍰', '🍪', '🍭', '🍦', '🍩', '🍫', '🍬', '🍿', '🥧', '🧁'],
+    ['☀️', '🌙', '⭐', '☁️', '🌈', '❄️', '⚡', '🔥', '🌊', '⛰️'],
+    ['✏️', '📕', '📏', '🎒', '🖍️', '📒', '📎', '✂️', '📐', '🖊️'],
   ];
 
   const SHAPES = [
@@ -79,6 +104,45 @@
     { k: 'star', name: '星形', c: '#f5b324', svg: '<polygon points="50,6 61,37 94,37 67,57 78,90 50,70 22,90 33,57 6,37 39,37"/>' },
     { k: 'heart', name: '爱心', c: '#ff4d6d', svg: '<path d="M50 88C20 66 8 46 8 31 8 17 19 8 31 8c8 0 15 4 19 11 4-7 11-11 19-11 12 0 23 9 23 23 0 15-12 35-42 57z"/>' },
     { k: 'diamond', name: '菱形', c: '#3d9be9', svg: '<polygon points="50,6 94,50 50,94 6,50"/>' },
+    { k: 'rectangle', name: '长方形', c: '#6c5ce7', svg: '<rect x="8" y="24" width="84" height="52" rx="8"/>' },
+    { k: 'oval', name: '椭圆形', c: '#e17055', svg: '<ellipse cx="50" cy="50" rx="42" ry="28"/>' },
+  ];
+  const COLORS = [
+    { k: 'red', name: '红色', c: '#ff4d4d' },
+    { k: 'orange', name: '橙色', c: '#ff9f1a' },
+    { k: 'yellow', name: '黄色', c: '#ffd43b' },
+    { k: 'green', name: '绿色', c: '#2fbf71' },
+    { k: 'blue', name: '蓝色', c: '#3d9be9' },
+    { k: 'purple', name: '紫色', c: '#9b6bff' },
+  ];
+  const SHADOW_POOL = [
+    '🐶', '🐱', '🐰', '🐼', '🐘', '🦁', '🐯', '🐸', '🐻', '🦊', '🐷', '🐵', '🐔', '🦆',
+    '🚗', '🚌', '🚲', '✈️', '🚢', '🚂', '🚀', '🚁',
+    '🍎', '🍌', '🍓', '🍇', '🍉', '🍍', '🍦', '🎈',
+  ];
+  const COMMON_QA = [
+    { v: 'q_common_1', q: '小兔子最爱吃什么？', a: '🥕', w: ['🦴', '🐟'] },
+    { v: 'q_common_2', q: '小狗最爱啃什么？', a: '🦴', w: ['🥕', '🍌'] },
+    { v: 'q_common_3', q: '小猫最爱吃什么？', a: '🐟', w: ['🥕', '🌽'] },
+    { v: 'q_common_4', q: '小猴子最爱吃什么？', a: '🍌', w: ['🦴', '🥕'] },
+    { v: 'q_common_5', q: '下雨了，出门要带什么？', a: '☂️', w: ['🕶️', '🧤'] },
+    { v: 'q_common_6', q: '上学的时候，我们要背什么？', a: '🎒', w: ['🧳', '🛏️'] },
+    { v: 'q_common_7', q: '天气很冷的时候，要穿什么？', a: '🧥', w: ['🩳', '👕'] },
+    { v: 'q_common_8', q: '晚上睡觉要躺在哪里？', a: '🛏️', w: ['🛁', '🪑'] },
+    { v: 'q_common_9', q: '我们用什么来听声音？', a: '👂', w: ['👃', '👀'] },
+    { v: 'q_common_10', q: '我们用什么来闻气味？', a: '👃', w: ['👂', '👅'] },
+  ];
+  const RIDDLES = [
+    { v: 'q_riddle_1', q: '身穿黑白衣，爱吃嫩竹子，圆圆胖乎乎，人人都爱它。猜猜是谁？', a: '🐼', w: ['🐻', '🐷'] },
+    { v: 'q_riddle_2', q: '红眼睛，白皮袄，长耳朵，三瓣嘴，走起路来蹦蹦跳。猜猜是谁？', a: '🐰', w: ['🐱', '🐭'] },
+    { v: 'q_riddle_3', q: '头戴红帽子，身穿花衣裳，每天清早喔喔叫，叫醒大家起床。猜猜是谁？', a: '🐓', w: ['🦆', '🐦'] },
+    { v: 'q_riddle_4', q: '耳朵像蒲扇，身子像小山，鼻子长又长，帮人把活干。猜猜是谁？', a: '🐘', w: ['🐮', '🐻'] },
+    { v: 'q_riddle_5', q: '个子高高，脖子长长，身上穿着花格子衣，爱吃树顶的嫩树叶。猜猜是谁？', a: '🦒', w: ['🐴', '🦓'] },
+    { v: 'q_riddle_6', q: '额头有个王字纹，身穿黄袍黑条纹，大吼一声震山岗。猜猜是谁？', a: '🐯', w: ['🦁', '🐻'] },
+    { v: 'q_riddle_7', q: '背上背着小房子，走起路来慢吞吞，遇到危险缩回头。猜猜是谁？', a: '🐢', w: ['🐸', '🐌'] },
+    { v: 'q_riddle_8', q: '尾巴像把大扫帚，秋天忙着采松果，大树上面跳呀跳。猜猜是谁？', a: '🐿️', w: ['🐭', '🦊'] },
+    { v: 'q_riddle_9', q: '白白卷卷的毛，咩咩咩地叫，身上的毛能织毛衣。猜猜是谁？', a: '🐑', w: ['🐮', '🐷'] },
+    { v: 'q_riddle_10', q: '走路摇摇摆摆，嘴巴扁扁，喜欢在水里游，嘎嘎嘎地叫。猜猜是谁？', a: '🦆', w: ['🐔', '🐧'] },
   ];
   const POS_DIRS = [
     { k: 'up', text: '上面', cell: 1 },
@@ -116,6 +180,7 @@
     locked: false,
     soundOn: loadSound(),
     nextTimer: null,
+    usedKeys: new Set(),
   };
 
   /* ---------------- sound ---------------- */
@@ -395,6 +460,72 @@
   }
 
   let lastShape = '';
+
+  function qColor() {
+    const target = pick(COLORS);
+    const others = shuffle(COLORS.filter((c) => c.k !== target.k)).slice(0, 3);
+    return {
+      key: `color_${target.k}`,
+      prompt: `哪个是${target.name}？`,
+      voice: `q_color_${target.k}`,
+      visual: '',
+      answersClass: 'grid4 shapes',
+      options: shuffle([target, ...others]).map((c) => ({
+        html: `<svg class="shape-svg color-svg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="${c.c}"/></svg>`,
+        correct: c.k === target.k,
+        aria: c.name,
+      })),
+    };
+  }
+
+  function qShadow() {
+    const target = pick(SHADOW_POOL);
+    const others = shuffle(SHADOW_POOL.filter((e) => e !== target)).slice(0, 3);
+    return {
+      key: `shadow_${target}`,
+      prompt: '猜一猜，这是谁的影子？',
+      voice: 'q_shadow',
+      visual: `<div class="shadow-card"><span class="shadow-label">影子</span><span class="shadow-emoji">${target}</span></div>`,
+      answersClass: 'grid4 emoji',
+      options: shuffle([target, ...others]).map((e) => ({
+        html: `<span>${e}</span>`,
+        correct: e === target,
+        aria: e,
+      })),
+    };
+  }
+
+  function qCommon() {
+    const item = pick(COMMON_QA);
+    return {
+      key: `common_${item.v}`,
+      prompt: item.q,
+      voice: item.v,
+      visual: '',
+      answersClass: 'grid4 emoji',
+      options: shuffle([item.a, ...item.w]).map((e) => ({
+        html: `<span>${e}</span>`,
+        correct: e === item.a,
+        aria: e,
+      })),
+    };
+  }
+
+  function qRiddle() {
+    const item = pick(RIDDLES);
+    return {
+      key: `riddle_${item.v}`,
+      prompt: item.q,
+      voice: item.v,
+      visual: '',
+      answersClass: 'grid4 emoji',
+      options: shuffle([item.a, ...item.w]).map((e) => ({
+        html: `<span>${e}</span>`,
+        correct: e === item.a,
+        aria: e,
+      })),
+    };
+  }
   function qShape() {
     let target = pick(SHAPES);
     while (target.k === lastShape) target = pick(SHAPES);
@@ -548,6 +679,10 @@
       case 'pos': return qPos();
       case 'seq': return qSeq(idx);
       case 'rank': return qRank();
+      case 'color': return qColor();
+      case 'shadow': return qShadow();
+      case 'common': return qCommon();
+      case 'riddle': return qRiddle();
       default: return qCount(idx);
     }
   }
@@ -558,7 +693,10 @@
 
   /* ---------------- rendering ---------------- */
   function renderQuestion(isStart) {
-    const q = makeQuestion(state.mode, state.qi);
+    const sig = (x) => x.key || [x.prompt, x.visual, x.answersClass, x.options.map((o) => o.aria).sort().join(',')].join('|');
+    let q = makeQuestion(state.mode, state.qi);
+    for (let i = 0; i < 20 && state.usedKeys.has(sig(q)); i++) q = makeQuestion(state.mode, state.qi);
+    state.usedKeys.add(sig(q));
     state.q = q;
     state.locked = false;
     const m = MODES[state.mode];
@@ -595,6 +733,7 @@
     state.qi = 0;
     state.firstTry = Array(TOTAL_Q).fill(true);
     state.locked = false;
+    state.usedKeys = new Set();
     el.app.dataset.screen = 'playing';
     el.retryBtn.hidden = false;
     hideOverlay(el.homeScreen);
