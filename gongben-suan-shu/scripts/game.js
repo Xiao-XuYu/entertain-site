@@ -25,6 +25,8 @@
     size: { name: '比大小', icon: '📏', color: '#e17055', intro: 'mode_size', tag: '谁大谁小呀' },
     make: { name: '凑一凑', icon: '🧮', color: '#27ae60', intro: 'mode_make', tag: '还差几个呢' },
     pos: { name: '找位置', icon: '🧭', color: '#6c5ce7', intro: 'mode_pos', tag: '上上下下左右' },
+    seq: { name: '数字排队', icon: '🚂', color: '#e84393', intro: 'mode_seq', tag: '找找缺了哪个数' },
+    rank: { name: '第几个', icon: '🥇', color: '#0984e3', intro: 'mode_rank', tag: '从左边数一数' },
   };
   const MODE_ORDER = Object.keys(MODES);
   const TOTAL_Q = 5;
@@ -33,10 +35,11 @@
   const VOICE_KEYS = [
     'home_welcome', 'rule_1', 'rule_2', 'rule_3', 'rule_4',
     'mode_count', 'mode_pattern', 'mode_compare', 'mode_calc', 'mode_odd', 'mode_match',
-    'mode_shape', 'mode_size', 'mode_make', 'mode_pos',
+    'mode_shape', 'mode_size', 'mode_make', 'mode_pos', 'mode_seq', 'mode_rank',
     'q_count', 'q_pattern', 'q_compare', 'q_add', 'q_sub', 'q_odd', 'q_match',
     'q_shape_circle', 'q_shape_triangle', 'q_shape_square', 'q_shape_star', 'q_shape_heart', 'q_shape_diamond',
     'q_big', 'q_small', 'q_make', 'q_pos_up', 'q_pos_down', 'q_pos_left', 'q_pos_right',
+    'q_seq', 'q_rank_1', 'q_rank_2', 'q_rank_3', 'q_rank_4',
     'praise_1', 'praise_2', 'praise_3', 'wrong_1', 'wrong_2', 'round_done',
   ];
 
@@ -470,6 +473,55 @@
     };
   }
 
+  function qSeq(idx) {
+    const len = 4;
+    const start = randInt(1, idx < 2 ? 4 : 5);
+    const nums = Array.from({ length: len }, (_, i) => start + i);
+    const miss = randInt(0, len - 1);
+    const answer = nums[miss];
+    const cells = nums.map((n, i) => i === miss
+      ? '<div class="seq-cell blank"><span>?</span></div>'
+      : `<div class="seq-cell"><span>${n}</span></div>`).join('');
+    let near = [];
+    for (let d = 1; d <= 3; d++) {
+      [answer - d, answer + d].forEach((v) => { if (v >= 1 && v <= 10 && !nums.includes(v)) near.push(v); });
+    }
+    const others = shuffle(near).slice(0, 2);
+    while (others.length < 2) {
+      const v = randInt(1, 10);
+      if (v !== answer && !nums.includes(v) && !others.includes(v)) others.push(v);
+    }
+    return {
+      prompt: '数字排排队，哪个数字不见了？',
+      voice: 'q_seq',
+      visual: `<div class="seq">${cells}</div>`,
+      answersClass: 'numeric',
+      options: shuffle([answer, ...others]).map((v) => ({
+        html: `<span>${v}</span>`,
+        correct: v === answer,
+        aria: String(v),
+      })),
+    };
+  }
+
+  function qRank() {
+    const pool = shuffle(COUNT_ITEMS.filter((i) => i.e !== '⭐')).slice(0, 4);
+    const k = randInt(1, 4);
+    const answer = pool[k - 1];
+    const cells = pool.map((it) => `<div class="seq-cell"><span>${it.e}</span></div>`).join('');
+    return {
+      prompt: `从左边数，第 ${k} 个是谁？`,
+      voice: `q_rank_${k}`,
+      visual: `<div class="rank-row"><span class="rank-flag" aria-hidden="true">🚩</span>${cells}</div>`,
+      answersClass: 'grid4 emoji',
+      options: shuffle(pool).map((it) => ({
+        html: `<span>${it.e}</span>`,
+        correct: it === answer,
+        aria: it.n,
+      })),
+    };
+  }
+
   function makeQuestion(mode, idx) {
     switch (mode) {
       case 'count': return qCount(idx);
@@ -482,6 +534,8 @@
       case 'size': return qSize();
       case 'make': return qMake();
       case 'pos': return qPos();
+      case 'seq': return qSeq(idx);
+      case 'rank': return qRank();
       default: return qCount(idx);
     }
   }

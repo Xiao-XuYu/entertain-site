@@ -361,6 +361,16 @@ button, .opt, .mode-card, .speakable { touch-action: manipulation; -webkit-tap-h
   font-size: clamp(36px, 8vmin, 88px);
 }
 
+/* ordinal queue */
+.rank-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.4vmin, 14px);
+  flex-wrap: nowrap;
+}
+.rank-flag { font-size: clamp(26px, 5.6vmin, 62px); line-height: 1; }
+
 /* ---------------- answers ---------------- */
 .answers {
   flex: 0 0 auto;
