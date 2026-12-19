@@ -41,41 +41,9 @@
       color: transparent;
     }
     .subtitle {
-      margin: 0 0 24px;
+      margin: 0;
       font-size: 16px;
       color: var(--muted);
-    }
-    .search {
-      position: relative;
-      max-width: 380px;
-      margin: 0 auto;
-    }
-    .search svg {
-      position: absolute;
-      left: 18px;
-      top: 50%;
-      width: 18px;
-      height: 18px;
-      transform: translateY(-50%);
-      color: #a0a5b1;
-      pointer-events: none;
-    }
-    .search input {
-      width: 100%;
-      padding: 13px 20px 13px 46px;
-      font-size: 15px;
-      font-family: inherit;
-      color: var(--ink);
-      background: rgba(255, 255, 255, .85);
-      border: 2px solid #f0e6d8;
-      border-radius: 999px;
-      outline: none;
-      box-shadow: 0 4px 14px rgba(180, 150, 110, .08);
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .search input:focus {
-      border-color: #ffb84d;
-      box-shadow: 0 6px 20px rgba(255, 184, 77, .25);
     }
     .grid {
       display: grid;
@@ -107,7 +75,6 @@
       outline: none;
     }
     .card:active { transform: translateY(-2px) scale(.99); }
-    .card[hidden] { display: none; }
     .badge {
       position: absolute;
       top: 14px;
@@ -167,12 +134,6 @@
     }
     .go span { transition: transform .2s ease; }
     .card:hover .go span { transform: translateX(4px); }
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      font-size: 16px;
-      padding: 48px 0;
-    }
     footer {
       text-align: center;
       margin-top: 40px;
@@ -201,16 +162,9 @@
   <header>
     <h1>快乐游戏屋</h1>
     <p class="subtitle">挑一个喜欢的游戏，马上开始吧！</p>
-    <div class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
-      </svg>
-      <input id="search" type="search" placeholder="搜索游戏…" autocomplete="off" aria-label="搜索游戏">
-    </div>
   </header>
 
   <main id="grid" class="grid" aria-live="polite"></main>
-  <p id="empty" class="empty" hidden>没有找到相关游戏，换个关键词试试～</p>
 
   <footer id="footer"></footer>
 
@@ -219,8 +173,6 @@
     (function () {
       var games = Array.isArray(window.GAMES) ? window.GAMES : [];
       var grid = document.getElementById('grid');
-      var search = document.getElementById('search');
-      var empty = document.getElementById('empty');
       var footer = document.getElementById('footer');
 
       function render() {
@@ -231,7 +183,6 @@
           a.href = g.dir + '/index.html';
           a.style.setProperty('--c', g.color || '#ffb84d');
           a.style.animationDelay = Math.min(i * 45, 400) + 'ms';
-          a.dataset.search = ((g.title || '') + ' ' + (g.desc || '') + ' ' + g.dir).toLowerCase();
 
           var badge = document.createElement('span');
           badge.className = 'badge';
@@ -265,28 +216,11 @@
         footer.textContent = '共 ' + games.length + ' 个游戏 · 按数字键 1–9 快速进入';
       }
 
-      function visibleCards() {
-        return Array.prototype.slice.call(grid.querySelectorAll('.card:not([hidden])'));
-      }
-
-      function filter() {
-        var q = search.value.trim().toLowerCase();
-        var shown = 0;
-        visibleCards().concat(Array.prototype.slice.call(grid.querySelectorAll('.card[hidden]'))).forEach(function (card) {
-          var match = !q || card.dataset.search.indexOf(q) !== -1;
-          card.hidden = !match;
-          if (match) shown++;
-        });
-        empty.hidden = shown !== 0 || games.length === 0;
-      }
-
-      search.addEventListener('input', filter);
-
       document.addEventListener('keydown', function (e) {
-        if (e.target === search || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
         var n = parseInt(e.key, 10);
         if (!n || n < 1 || n > 9) return;
-        var cards = visibleCards();
+        var cards = grid.querySelectorAll('.card');
         if (cards[n - 1]) {
           e.preventDefault();
           window.location.href = cards[n - 1].href;
